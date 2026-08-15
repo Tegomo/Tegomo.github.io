@@ -1,5 +1,6 @@
 import { describe, it, expect } from 'vitest';
-import { getAlternatePath, getLocaleFromPath, localizedPath } from './utils';
+import { getAlternatePath, getLocaleFromPath, localizedPath, t } from './utils';
+import { ui, type UIKey } from './ui';
 
 describe('getLocaleFromPath', () => {
   it('extrait la locale du premier segment', () => {
@@ -54,5 +55,29 @@ describe('localizedPath', () => {
     expect(localizedPath('en', 'about')).toBe('/en/about');
     expect(localizedPath('fr', 'projects', 'balafon')).toBe('/fr/projets/balafon');
     expect(localizedPath('en', 'projects', 'balafon')).toBe('/en/projects/balafon');
+  });
+});
+
+describe('t', () => {
+  it('résout la chaîne de la langue demandée pour une même clé', () => {
+    expect(t('fr')('nav.projects')).toBe('Projets');
+    expect(t('en')('nav.projects')).toBe('Projects');
+    expect(t('fr')('nav.projects')).not.toBe(t('en')('nav.projects'));
+  });
+
+  it("verrouille hero.role comme intitulé de poste volontairement non traduit", () => {
+    expect(t('fr')('hero.role')).toBe('Full-Stack Developer');
+    expect(t('en')('hero.role')).toBe('Full-Stack Developer');
+  });
+
+  it('renvoie une chaîne non vide pour toutes les clés, dans les deux langues', () => {
+    const keys = Object.keys(ui.en) as UIKey[];
+    for (const locale of ['fr', 'en'] as const) {
+      for (const key of keys) {
+        const value = t(locale)(key);
+        expect(typeof value).toBe('string');
+        expect(value.length).toBeGreaterThan(0);
+      }
+    }
   });
 });
