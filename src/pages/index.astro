@@ -1,0 +1,21 @@
+---
+---
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <title>Armand Tegomo</title>
+    <!-- Filet 1 : redirection déclarative, fonctionne sans JavaScript -->
+    <meta http-equiv="refresh" content="0; url=/en/" />
+    <link rel="canonical" href="https://tegomo.github.io/en/" />
+  </head>
+  <body>
+    <!-- Filet 3 : lien visible, dernier recours si tout le reste échoue -->
+    <p>Redirecting… <a href="/en/">English</a> · <a href="/fr/">Français</a></p>
+    <!-- Filet 2 : détection de langue, remplace la redirection si JS est actif -->
+    <script is:inline>
+      var target = (navigator.language || 'en').toLowerCase().startsWith('fr')
+        ? '/fr/' : '/en/';
+      location.replace(target);
+    </script>
+  </body>
+</html>
