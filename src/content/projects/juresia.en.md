@@ -23,6 +23,8 @@ result: >-
   citation extraction is a generation step in its own right.
 decisions:
   - title: Splitting along document structure, not a fixed size
+    chosen: "Legal boundaries: article, clause"
+    rejected: "Fixed-size chunking"
     body: >-
       Chunking keys off the markers specific to legal text — article, clause,
       chapter, section — before any size limit is applied. Fixed-size chunking,
@@ -31,6 +33,8 @@ decisions:
       assistant cites something legally wrong while looking properly sourced.
       Document structure was the only defensible chunk boundary here.
   - title: Hybrid vector and lexical retrieval
+    chosen: "Vector and BM25, rank fusion"
+    rejected: "A single retrieval mode"
     body: >-
       Retrieval combines vector similarity with BM25, the two rankings
       reconciled through rank fusion and then reranked. Vector search alone
@@ -39,6 +43,8 @@ decisions:
       rephrasings. In law, users do both within the same conversation, which
       made picking one untenable.
   - title: Citation as a generation step, not decoration
+    chosen: "A dedicated citation parser"
+    rejected: "Free-text references from the model"
     body: >-
       Answers pass through a dedicated citation parser that extracts and
       structures the sources invoked, rather than letting the model emit
@@ -47,6 +53,8 @@ decisions:
       citation as data to be extracted and checked was the only way to make an
       answer verifiable by the reader.
   - title: Streamlit for the UI, effort spent on retrieval
+    chosen: "Streamlit over a FastAPI service"
+    rejected: "A custom front-end, several weeks"
     body: >-
       The interface is Streamlit, backed by a FastAPI service holding all the
       logic. A custom front-end would have cost several weeks on a product

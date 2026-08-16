@@ -24,6 +24,8 @@ result: >-
   avec export CSV.
 decisions:
   - title: Tout en PHP sur cPanel, aucune dépendance externe
+    chosen: "PHP 8, MySQL et Apache seuls"
+    rejected: "Toute brique exigeant un accès shell"
     body: >-
       Le dispositif tient en PHP 8, MySQL et Apache, sans bibliothèque à
       installer ni service tiers appelé au moment de l'inscription. Ce n'est pas
@@ -33,6 +35,8 @@ decisions:
       semaines. Contrainte d'exploitation d'abord, préférences techniques
       ensuite.
   - title: Idempotence garantie par la base, pas par le code applicatif
+    chosen: "Index unique événement/téléphone"
+    rejected: "Vérifier puis insérer depuis PHP"
     body: >-
       Un index unique sur le couple événement/téléphone empêche le doublon au
       niveau du moteur, et une re-soumission du même numéro réutilise le billet
@@ -41,6 +45,8 @@ decisions:
       simultané — exactement ce qui arrive quand plusieurs centaines de
       personnes s'inscrivent dans la même demi-heure.
   - title: QR opaque, aucune donnée personnelle encodée
+    chosen: "Un UUID sans signification"
+    rejected: "Nom et téléphone encodés dans le QR"
     body: >-
       Le QR ne contient qu'un UUID sans signification, la correspondance avec
       l'invité restant en base. Encoder le nom et le numéro de téléphone aurait
@@ -49,6 +55,8 @@ decisions:
       lisible par n'importe quel téléphone aurait exposé les coordonnées de
       chaque invité d'une soirée de marque.
   - title: Rendu d'image portable, du moteur au format d'UUID
+    chosen: "Imagick avec repli GD, UUID en PHP"
+    rejected: "Dépendre d'une extension ou d'une fonction SQL"
     body: >-
       La génération du billet utilise Imagick lorsqu'il est disponible et
       retombe sur GD sinon, et les UUID sont produits par PHP plutôt que par

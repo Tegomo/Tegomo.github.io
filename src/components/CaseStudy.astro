@@ -43,7 +43,29 @@ const { Content } = await render(entry);
     {d.decisions.map((dec) => (
       <div class="decision">
         <h3>{dec.title}</h3>
-        <p>{dec.body}</p>
+        {dec.chosen && dec.rejected && (
+          <div class="fork">
+            {/* Le tracé est décoratif : les deux branches sont déjà nommées
+                dans le texte à côté, avec leur étiquette. */}
+            <svg viewBox="0 0 76 100" preserveAspectRatio="none" aria-hidden="true">
+              <path class="p-in" d="M0,50 H22" />
+              <path class="p-yes draw" d="M22,50 C46,50 46,25 76,25" />
+              <path class="p-no draw" d="M22,50 C46,50 46,75 76,75" />
+              <circle class="node" cx="74" cy="25" r="3" />
+            </svg>
+            <div class="branches">
+              <p class="branch yes">
+                <span class="tag">{tr('decision.chosen')}</span>
+                <span class="label">{dec.chosen}</span>
+              </p>
+              <p class="branch no">
+                <span class="tag">{tr('decision.rejected')}</span>
+                <span class="label">{dec.rejected}</span>
+              </p>
+            </div>
+          </div>
+        )}
+        <p class="why">{dec.body}</p>
       </div>
     ))}
   </section>

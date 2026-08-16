@@ -8,6 +8,12 @@ const stackGroup = z.object({
 const decision = z.object({
   title: z.string(),
   body: z.string().min(80),
+  // Les deux branches de la bifurcation. Optionnelles au schéma, mais rendues
+  // ensemble : un arbitrage n'a de sens que si l'on nomme aussi ce qui a été
+  // écarté. Ces valeurs ne sont pas nouvelles — elles reformulent ce que le
+  // corps du texte dit déjà.
+  chosen: z.string().optional(),
+  rejected: z.string().optional(),
 });
 
 export const projectSchema = z.object({

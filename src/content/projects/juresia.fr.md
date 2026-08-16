@@ -24,6 +24,8 @@ result: >-
   une étape de génération à part entière.
 decisions:
   - title: Découpage suivant la structure du texte, pas une taille fixe
+    chosen: "Frontières juridiques : article, alinéa"
+    rejected: "Découpage à taille fixe"
     body: >-
       Le découpage s'appuie sur les marqueurs propres au texte de loi — article,
       alinéa, chapitre, section — avant d'appliquer une limite de taille. Un
@@ -33,6 +35,8 @@ decisions:
       juridiquement faux tout en paraissant sourcé. La structure du document
       était la seule frontière de découpage défendable ici.
   - title: Recherche hybride vectorielle et lexicale
+    chosen: "Vectoriel et BM25, fusion de rangs"
+    rejected: "Un seul mode de récupération"
     body: >-
       La récupération combine la similarité vectorielle et BM25, les deux
       classements étant réconciliés par fusion de rangs puis reclassés. Le
@@ -42,6 +46,8 @@ decisions:
       deux dans la même conversation, ce qui rendait le choix de l'un ou de
       l'autre intenable.
   - title: La citation comme étape de génération, pas comme habillage
+    chosen: "Analyseur de citations dédié"
+    rejected: "Références en texte libre du modèle"
     body: >-
       Les réponses passent par un analyseur de citations dédié qui extrait et
       structure les sources invoquées, plutôt que de laisser le modèle produire
@@ -51,6 +57,8 @@ decisions:
       et à vérifier était la seule façon de rendre la réponse contrôlable par
       le lecteur.
   - title: Streamlit pour l'interface, budget d'effort sur la récupération
+    chosen: "Streamlit devant une API FastAPI"
+    rejected: "Front sur mesure, plusieurs semaines"
     body: >-
       L'interface est en Streamlit, adossée à une API FastAPI qui porte toute
       la logique. Un front sur mesure aurait coûté plusieurs semaines pour un

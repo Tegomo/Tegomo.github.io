@@ -24,6 +24,8 @@ result: >-
   — are in progress.
 decisions:
   - title: Monorepo over two separate repositories
+    chosen: "Monorepo, consistency checked at compile time"
+    rejected: "Two repos and a versioned types package"
     body: >-
       The NestJS API and the Next.js front-end live in a single repository,
       under `apps/api` and `apps/web`. Two repositories would have meant
@@ -33,6 +35,8 @@ decisions:
       QA. Splitting can come when a real constraint calls for it — team size,
       compliance, or release cadence.
   - title: One schema for all three roles
+    chosen: "One database, role-based guards"
+    rejected: "Three side-by-side products"
     body: >-
       Organizer, vendor, and guest are three very different experiences, but
       they sit on a single database with role-based guards rather than three
@@ -42,6 +46,8 @@ decisions:
       into inter-service synchronization, for isolation benefits a product at
       this stage simply doesn't need.
   - title: Server-side budget engine
+    chosen: "Computed by the API, with history"
+    rejected: "Summed in the browser"
     body: >-
       Budget math — total, committed, paid, available — is computed by the API,
       not the browser, and every movement leaves a trace in the history.

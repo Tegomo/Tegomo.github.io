@@ -24,6 +24,8 @@ result: >-
   codebase.
 decisions:
   - title: HLS over progressive streaming
+    chosen: "HLS with adaptive bitrate"
+    rejected: "Progressive streaming, fixed quality"
     body: >-
       Live broadcast and catalog are served over HLS, with
       a dedicated nginx service and an encoder producing multiple quality
@@ -32,6 +34,8 @@ decisions:
       means either a degraded picture for everyone or constant buffering.
       Adaptive bitrate was the only acceptable option.
   - title: Self-hosted transcoding pipeline
+    chosen: "In-house ffmpeg services"
+    rejected: "Managed service, per-minute pricing"
     body: >-
       Encoding is handled by in-house ffmpeg services
       (ffmpeg-puller, video-encoder) rather than a managed service such as
@@ -40,6 +44,8 @@ decisions:
       revenue and doesn't hold up against a Cameroonian media group's
       economics. In exchange, running the pipeline is on us.
   - title: Docker Swarm over Kubernetes
+    chosen: "Docker Swarm"
+    rejected: "Kubernetes and its elasticity"
     body: >-
       Orchestration runs on Docker Swarm. Kubernetes would
       have brought elasticity the platform didn't need, at the cost of

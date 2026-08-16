@@ -23,6 +23,8 @@ result: >-
   attendance, attendance rate, and arrivals per hour, with CSV export.
 decisions:
   - title: Pure PHP on cPanel, zero external dependencies
+    chosen: "PHP 8, MySQL and Apache only"
+    rejected: "Any component needing shell access"
     body: >-
       The whole system runs on PHP 8, MySQL, and Apache, with no library to
       install and no third-party service called during registration. This
@@ -31,6 +33,8 @@ decisions:
       turned a one-hour deployment into a multi-week negotiation. Operational
       constraints first, technical preferences second.
   - title: Idempotency enforced by the database, not application code
+    chosen: "A unique index on event/phone"
+    rejected: "Check-then-insert from PHP"
     body: >-
       A unique index on the event/phone pair blocks duplicates at the engine
       level, and resubmitting the same number reuses the ticket already issued
@@ -39,6 +43,8 @@ decisions:
       concurrent submissions — exactly what happens when several hundred people
       register within the same half hour.
   - title: Opaque QR, no personal data encoded
+    chosen: "A meaningless UUID"
+    rejected: "Name and phone encoded in the QR"
     body: >-
       The QR carries nothing but a meaningless UUID; the mapping to the guest
       stays in the database. Encoding the name and phone number would have been
@@ -47,6 +53,8 @@ decisions:
       readable by any phone would have exposed the contact details of every
       guest at a brand event.
   - title: Portable rendering, from image engine to UUID format
+    chosen: "Imagick with GD fallback, UUIDs in PHP"
+    rejected: "Relying on one extension or a SQL function"
     body: >-
       Ticket generation uses Imagick where available and falls back to GD
       otherwise, and UUIDs are produced by PHP rather than a SQL function. On

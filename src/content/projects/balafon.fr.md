@@ -24,6 +24,8 @@ result: >-
   même base de code back-end.
 decisions:
   - title: HLS plutôt que diffusion progressive
+    chosen: "HLS, débit adaptatif multi-qualités"
+    rejected: "Diffusion progressive, qualité fixe"
     body: >-
       Le direct et le catalogue sont servis en HLS, avec un
       service nginx dédié et un encodeur qui produit plusieurs qualités. La
@@ -32,6 +34,8 @@ decisions:
       soit une image dégradée pour tout le monde, soit des interruptions
       permanentes. Le débit adaptatif était la seule option acceptable.
   - title: Pipeline de transcodage autohébergé
+    chosen: "Services ffmpeg maison"
+    rejected: "Service managé, facturé à la minute encodée"
     body: >-
       L'encodage est assuré par des services ffmpeg maison
       (ffmpeg-puller, video-encoder) plutôt que par un service managé de type
@@ -40,6 +44,8 @@ decisions:
       occidentaux et ne tient pas face au modèle économique d'un groupe média
       camerounais. En contrepartie, l'exploitation du pipeline est à notre charge.
   - title: Docker Swarm plutôt que Kubernetes
+    chosen: "Docker Swarm"
+    rejected: "Kubernetes et son élasticité"
     body: >-
       L'orchestration repose sur Docker Swarm. Kubernetes
       apportait une élasticité dont la plateforme n'avait pas besoin, au prix

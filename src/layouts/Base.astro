@@ -33,11 +33,59 @@ const selfHref = new URL(path, Astro.site).href;
     <meta property="og:url" content={selfHref} />
     <meta property="og:locale" content={locale === 'fr' ? 'fr_CA' : 'en_CA'} />
     <meta name="twitter:card" content="summary_large_image" />
+    <!-- Avant le rendu : sans JavaScript, aucune section n'est masquée. -->
+    <script is:inline>document.documentElement.classList.add('js');</script>
   </head>
   <body>
     <a class="skip" href="#content">{t(locale)('skip.content')}</a>
+    <div class="rail" aria-hidden="true"><div class="rail-fill"></div></div>
     <Header locale={locale} path={path} />
     <main id="content"><slot /></main>
     <Footer locale={locale} />
+
+    <script is:inline>
+      (function () {
+        var reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
+        var blocks = document.querySelectorAll('main > section, article > section');
+        var decisions = document.querySelectorAll('.decision');
+
+        // Les tracés doivent connaître leur longueur avant d'être animés.
+        document.querySelectorAll('.fork .draw').forEach(function (p) {
+          if (p.classList.contains('p-no')) return;
+          var len = p.getTotalLength();
+          p.style.strokeDasharray = len;
+          p.style.strokeDashoffset = reduce ? 0 : len;
+        });
+
+        if (reduce) {
+          blocks.forEach(function (el) { el.classList.add('seen'); });
+          decisions.forEach(function (el) { el.classList.add('seen'); });
+          return;
+        }
+
+        var fill = document.querySelector('.rail-fill');
+        function progress() {
+          var h = document.documentElement.scrollHeight - innerHeight;
+          fill.style.transform = 'scaleY(' + (h > 0 ? scrollY / h : 0).toFixed(4) + ')';
+        }
+        addEventListener('scroll', progress, { passive: true });
+        addEventListener('resize', progress);
+        progress();
+
+        var io = new IntersectionObserver(function (entries) {
+          entries.forEach(function (e) {
+            if (!e.isIntersecting) return;
+            e.target.classList.add('seen');
+            e.target.querySelectorAll('.fork .draw').forEach(function (p) {
+              if (!p.classList.contains('p-no')) p.style.strokeDashoffset = '0';
+            });
+            io.unobserve(e.target);
+          });
+        }, { threshold: 0.15, rootMargin: '0px 0px -6% 0px' });
+
+        blocks.forEach(function (el) { io.observe(el); });
+        decisions.forEach(function (el) { io.observe(el); });
+      })();
+    </script>
   </body>
 </html>

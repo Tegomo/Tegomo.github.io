@@ -25,6 +25,8 @@ result: >-
   messagerie — sont en cours.
 decisions:
   - title: Monorepo plutôt que deux dépôts séparés
+    chosen: "Monorepo, cohérence vérifiée à la compilation"
+    rejected: "Deux dépôts et un paquet de types versionné"
     body: >-
       L'API NestJS et le front Next.js vivent dans un seul dépôt, sous
       `apps/api` et `apps/web`. Deux dépôts auraient imposé de versionner et
@@ -34,6 +36,8 @@ decisions:
       qu'un bug découvert en recette. Le découpage viendra quand une contrainte
       réelle le réclamera — équipe, conformité ou cadence de release.
   - title: Un seul schéma pour les trois rôles
+    chosen: "Base unique, gardes par rôle"
+    rejected: "Trois produits juxtaposés"
     body: >-
       Organisateur, prestataire et invité sont trois expériences très
       différentes, mais reposent sur une base de données unique avec des gardes
@@ -43,6 +47,8 @@ decisions:
       interaction entre rôles en synchronisation inter-services, pour un
       bénéfice d'isolation dont un produit à ce stade n'a aucun besoin.
   - title: Moteur budgétaire côté serveur
+    chosen: "Calcul par l'API, avec historique"
+    rejected: "Somme calculée dans le navigateur"
     body: >-
       Le calcul du budget — total, engagé, payé, disponible — est fait par
       l'API, pas par le navigateur, et chaque mouvement laisse une trace dans
