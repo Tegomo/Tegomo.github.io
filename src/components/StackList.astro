@@ -1,0 +1,17 @@
+---
+import { t, type Locale } from '../i18n/utils';
+import { stack } from '../data/stack';
+interface Props { locale: Locale }
+const { locale } = Astro.props;
+const tr = t(locale);
+---
+<section class="stack" aria-labelledby="stack-title">
+  <h2 id="stack-title">{tr('stack.title')}</h2>
+  {stack.map((g) => (
+    <div class="stack-group">
+      <h3>{g.group[locale]}</h3>
+      {/* Le niveau est du texte. Jamais de barre, jamais de pourcentage. */}
+      <ul>{g.items.map((i) => <li>{i.name} — <span class="level">{tr(i.level)}</span></li>)}</ul>
+    </div>
+  ))}
+</section>

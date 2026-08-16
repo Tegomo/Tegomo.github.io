@@ -1,4 +1,35 @@
 ---
+import { getCollection } from 'astro:content';
+import Base from '../../layouts/Base.astro';
+import Hero from '../../components/Hero.astro';
+import ProofBar from '../../components/ProofBar.astro';
+import ProjectCard from '../../components/ProjectCard.astro';
+import StackList from '../../components/StackList.astro';
+import Timeline from '../../components/Timeline.astro';
+import Contact from '../../components/Contact.astro';
+import { t } from '../../i18n/utils';
+import { years, email, linkedin, clients } from '../../data/profile';
+
+const projects = (await getCollection('projects', (e) => e.data.lang === 'fr'))
+  .sort((a, b) => a.data.order - b.data.order);
+
+const tr = t('fr');
 ---
-<html lang="fr"><head><meta charset="utf-8" /><title>Armand Tegomo</title></head>
-<body><h1>Armand Tegomo</h1></body></html>
+<Base
+  locale="fr"
+  title="Armand Tegomo — Développeur Full-Stack"
+  description={tr('hero.promise')}
+  path="/fr/"
+>
+  <Hero locale="fr" />
+  <ProofBar locale="fr" years={years} clients={clients} />
+
+  <section id="projects" aria-labelledby="projects-title">
+    <h2 id="projects-title">{tr('projects.title')}</h2>
+    {projects.map((entry) => <ProjectCard locale="fr" entry={entry} />)}
+  </section>
+
+  <StackList locale="fr" />
+  <Timeline locale="fr" />
+  <Contact locale="fr" email={email} linkedin={linkedin} />
+</Base>

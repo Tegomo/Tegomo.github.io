@@ -1,0 +1,14 @@
+---
+import { t, type Locale } from '../i18n/utils';
+interface Props { locale: Locale }
+const { locale } = Astro.props;
+const tr = t(locale);
+---
+<section class="hero">
+  <h1>Armand Tegomo</h1>
+  <p class="role">{tr('hero.role')}</p>
+  <p class="promise">{tr('hero.promise')}</p>
+  <!-- Le statut est un paragraphe, pas un badge coloré : la spec interdit
+       qu'une information repose sur la seule couleur. -->
+  <p class="status">{tr('hero.status')}</p>
+</section>

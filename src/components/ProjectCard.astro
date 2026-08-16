@@ -1,0 +1,16 @@
+---
+import { localizedPath, type Locale } from '../i18n/utils';
+import type { CollectionEntry } from 'astro:content';
+
+interface Props { locale: Locale; entry: CollectionEntry<'projects'> }
+const { locale, entry } = Astro.props;
+const d = entry.data;
+const href = localizedPath(locale, 'projects', d.project);
+---
+<article class="card">
+  {/* Le lien enveloppe le titre, pas la carte entière : une carte cliquable
+      casse la sélection de texte et la navigation clavier. */}
+  <h3><a href={href}>{d.title}</a></h3>
+  <p class="tagline">{d.tagline}</p>
+  <p class="meta">{d.client} · {d.year}</p>
+</article>

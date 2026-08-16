@@ -1,0 +1,21 @@
+---
+import { t, type Locale } from '../i18n/utils';
+
+interface Props { locale: Locale; email: string; linkedin: string }
+const { locale, email, linkedin } = Astro.props;
+const tr = t(locale);
+---
+<section id="contact" class="contact" aria-labelledby="contact-title">
+  <h2 id="contact-title">{tr('contact.title')}</h2>
+  <ul>
+    <li><a href={`mailto:${email}`}>{email}</a></li>
+    <li><a href={linkedin} rel="me noopener">LinkedIn</a></li>
+    <li><a href="https://github.com/Tegomo" rel="me noopener">GitHub</a></li>
+    <!--
+      Le lien vers le CV PDF est volontairement absent : `public/` ne contient
+      aucun fichier de CV, et un lien vers `/cv/armand-tegomo-<locale>.pdf`
+      ferait échouer check-links, donc le build. À rétablir en même temps que
+      le dépôt du PDF — la clé de traduction `contact.cv` existe déjà.
+    -->
+  </ul>
+</section>
