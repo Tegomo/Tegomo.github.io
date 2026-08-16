@@ -25,6 +25,11 @@ body {
   line-height: 1.65;
 }
 
+/* `--gap` était défini sans être utilisé : à 320 px le texte touchait les
+   deux bords de l'écran. La marge se resserre sur petit écran et s'ouvre
+   sur grand, sans jamais créer de débordement horizontal. */
+header, main, footer { padding-inline: var(--gap); }
+
 h1, h2, h3 { font-family: var(--serif); line-height: 1.15; text-wrap: balance; }
 p { text-wrap: pretty; max-width: var(--measure); }
 
