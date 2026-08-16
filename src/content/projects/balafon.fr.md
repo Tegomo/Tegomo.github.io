@@ -29,36 +29,42 @@ cover:
   height: 611
 gallery:
   - src: /img/balafon/balafon-web-bibliotheque.webp
+    full: /img/balafon/balafon-web-bibliotheque-full.webp
     alt: "Bibliotheque du site : reprise de lecture, programmes, podcasts et replays"
     width: 760
     height: 523
     caption: "Bibliothèque — reprise de lecture, podcasts, replays"
     surface: web
   - src: /img/balafon/balafon-web-grille.webp
+    full: /img/balafon/balafon-web-grille-full.webp
     alt: "Grille des programmes radio et TV, filtrable par jour et par tranche horaire"
     width: 760
     height: 523
     caption: "Grille des programmes, filtrable par jour"
     surface: web
   - src: /img/balafon/balafon-web-animateurs.webp
+    full: /img/balafon/balafon-web-animateurs-full.webp
     alt: "Page des animateurs du groupe, une fiche par talent"
     width: 760
     height: 523
     caption: "Les animateurs du groupe"
     surface: web
   - src: /img/balafon/balafon-app-radio.webp
+    full: /img/balafon/balafon-app-radio-full.webp
     alt: "Application mobile : ecoute de la radio en direct"
     width: 420
     height: 911
     caption: "Direct radio"
     surface: mobile
   - src: /img/balafon/balafon-app-bibliotheque.webp
+    full: /img/balafon/balafon-app-bibliotheque-full.webp
     alt: "Application mobile : replays, podcasts et favoris"
     width: 420
     height: 911
     caption: "Replays et favoris"
     surface: mobile
   - src: /img/balafon/balafon-app-actus.webp
+    full: /img/balafon/balafon-app-actus-full.webp
     alt: "Application mobile : fil d'actualites avec filtres par rubrique"
     width: 420
     height: 911

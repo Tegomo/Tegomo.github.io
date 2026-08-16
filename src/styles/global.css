@@ -385,8 +385,35 @@ article small { font-family: var(--mono); font-size: 0.75rem; color: var(--muted
 .g-mobile .g-grid { grid-template-columns: repeat(auto-fit, minmax(8.5rem, 1fr)); }
 
 .gallery figure { margin: 0; }
-.gallery .frame { display: block; border: 1px solid var(--line); background: var(--panel); overflow: hidden; }
+.gallery .frame {
+  display: block;
+  position: relative;
+  border: 1px solid var(--line);
+  background: var(--panel);
+  overflow: hidden;
+}
+.gallery .frame:hover { border-color: var(--signal); }
+.gallery .frame:focus-visible { outline: 2px solid var(--signal); outline-offset: 3px; }
 .gallery img { display: block; width: 100%; }
+
+/* Affordance d'agrandissement, toujours visible. Une pastille qui n'apparaît
+   qu'au survol reste introuvable au tactile, où le survol n'existe pas ; le
+   survol ne fait ici que la renforcer. */
+.gallery .zoom {
+  position: absolute;
+  inset-block-end: 0.5rem;
+  inset-inline-end: 0.5rem;
+  font-family: var(--mono);
+  font-size: 0.625rem;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--text);
+  background: rgba(6, 9, 13, 0.85);
+  border: 1px solid var(--line);
+  padding: 0.25rem 0.5rem;
+}
+.gallery .frame:hover .zoom,
+.gallery .frame:focus-visible .zoom { color: var(--signal); border-color: var(--signal); }
 
 /* Le rapport de forme est porté par le cadre, jamais par l'image.
    Sur une `img`, `aspect-ratio` ne l'emporte pas sur le ratio intrinsèque

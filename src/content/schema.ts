@@ -49,6 +49,10 @@ const shot = z.object({
   // Surface d'où vient la capture. Explicite plutôt que déduite de la largeur :
   // c'est le regroupement qui donne sa lisibilité à la galerie.
   surface: z.enum(['web', 'mobile']).optional(),
+  // Version intégrale, ouverte au clic. La vignette de la galerie est recadrée
+  // en 16/11 et ne montre que le haut de la page : sans ce lien, il n'existe
+  // aucun moyen de voir la capture entière.
+  full: z.string().regex(/^\/img\//).optional(),
 });
 
 /* Liens publics vérifiables — site en ligne, fiche App Store, fiche Play

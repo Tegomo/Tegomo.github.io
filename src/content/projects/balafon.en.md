@@ -29,36 +29,42 @@ cover:
   height: 611
 gallery:
   - src: /img/balafon/balafon-web-bibliotheque.webp
+    full: /img/balafon/balafon-web-bibliotheque-full.webp
     alt: "Site library: continue watching, shows, podcasts and replays"
     width: 760
     height: 523
     caption: "Library — continue watching, podcasts, replays"
     surface: web
   - src: /img/balafon/balafon-web-grille.webp
+    full: /img/balafon/balafon-web-grille-full.webp
     alt: "Radio and TV schedule, filterable by day and time slot"
     width: 760
     height: 523
     caption: "Schedule, filterable by day"
     surface: web
   - src: /img/balafon/balafon-web-animateurs.webp
+    full: /img/balafon/balafon-web-animateurs-full.webp
     alt: "Presenters page, one card per talent"
     width: 760
     height: 523
     caption: "The group presenters"
     surface: web
   - src: /img/balafon/balafon-app-radio.webp
+    full: /img/balafon/balafon-app-radio-full.webp
     alt: "Mobile app: listening to live radio"
     width: 420
     height: 911
     caption: "Live radio"
     surface: mobile
   - src: /img/balafon/balafon-app-bibliotheque.webp
+    full: /img/balafon/balafon-app-bibliotheque-full.webp
     alt: "Mobile app: replays, podcasts and favourites"
     width: 420
     height: 911
     caption: "Replays and favourites"
     surface: mobile
   - src: /img/balafon/balafon-app-actus.webp
+    full: /img/balafon/balafon-app-actus-full.webp
     alt: "Mobile app: news feed with section filters"
     width: 420
     height: 911
