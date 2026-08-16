@@ -1,0 +1,12 @@
+---
+import { getAlternatePath, t, type Locale } from '../i18n/utils';
+
+interface Props { locale: Locale; path: string }
+const { locale, path } = Astro.props;
+
+const target: Locale = locale === 'fr' ? 'en' : 'fr';
+const href = getAlternatePath(path, target);
+---
+<a href={href} hreflang={target} lang={target} rel="alternate">
+  {t(locale)('lang.switch')}
+</a>

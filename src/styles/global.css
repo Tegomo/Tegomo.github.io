@@ -1,0 +1,56 @@
+:root {
+  --ink: #16161a;
+  --ink-soft: #52525b;
+  --paper: #fbfaf8;
+  --rule: #e4e1db;
+  --accent: #1a4d8f; /* contraste 8.6:1 sur --paper, AA large marge */
+
+  --serif: ui-serif, Georgia, 'Times New Roman', serif;
+  --sans: ui-sans-serif, system-ui, -apple-system, 'Segoe UI', sans-serif;
+
+  --measure: 68ch;
+  --gap: clamp(1rem, 4vw, 2.5rem);
+}
+
+*, *::before, *::after { box-sizing: border-box; }
+body { margin: 0; }
+
+html { -webkit-text-size-adjust: 100%; }
+
+body {
+  background: var(--paper);
+  color: var(--ink);
+  font-family: var(--sans);
+  font-size: clamp(1rem, 0.95rem + 0.25vw, 1.125rem);
+  line-height: 1.65;
+}
+
+h1, h2, h3 { font-family: var(--serif); line-height: 1.15; text-wrap: balance; }
+p { text-wrap: pretty; max-width: var(--measure); }
+
+a { color: var(--accent); text-underline-offset: 0.2em; }
+a:focus-visible, button:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 2px;
+}
+
+/* Lien d'évitement : visible uniquement au focus clavier. */
+.skip {
+  position: absolute;
+  left: -9999px;
+}
+.skip:focus {
+  left: 0.5rem;
+  top: 0.5rem;
+  z-index: 10;
+  background: var(--paper);
+  padding: 0.5rem 1rem;
+  border: 2px solid var(--accent);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation-duration: 0.01ms !important;
+    transition-duration: 0.01ms !important;
+  }
+}

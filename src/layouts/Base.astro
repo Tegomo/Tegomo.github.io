@@ -1,0 +1,43 @@
+---
+import Header from '../components/Header.astro';
+import Footer from '../components/Footer.astro';
+import { getAlternatePath, t, type Locale } from '../i18n/utils';
+import '../styles/global.css';
+
+interface Props {
+  locale: Locale;
+  title: string;
+  description: string;
+  path: string;
+}
+const { locale, title, description, path } = Astro.props;
+
+const alt: Locale = locale === 'fr' ? 'en' : 'fr';
+const altHref = new URL(getAlternatePath(path, alt), Astro.site).href;
+const selfHref = new URL(path, Astro.site).href;
+---
+<!doctype html>
+<html lang={locale}>
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>{title}</title>
+    <meta name="description" content={description} />
+    <link rel="canonical" href={selfHref} />
+    <link rel="alternate" hreflang={locale} href={selfHref} />
+    <link rel="alternate" hreflang={alt} href={altHref} />
+    <link rel="alternate" hreflang="x-default" href={new URL('/en/', Astro.site).href} />
+    <meta property="og:title" content={title} />
+    <meta property="og:description" content={description} />
+    <meta property="og:type" content="website" />
+    <meta property="og:url" content={selfHref} />
+    <meta property="og:locale" content={locale === 'fr' ? 'fr_CA' : 'en_CA'} />
+    <meta name="twitter:card" content="summary_large_image" />
+  </head>
+  <body>
+    <a class="skip" href="#content">{t(locale)('skip.content')}</a>
+    <Header locale={locale} path={path} />
+    <main id="content"><slot /></main>
+    <Footer locale={locale} />
+  </body>
+</html>
