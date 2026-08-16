@@ -12,7 +12,13 @@ const decision = z.object({
 
 export const projectSchema = z.object({
   lang: z.enum(['fr', 'en']),
-  slug: z.string().regex(/^[a-z0-9-]+$/),
+  // Identifiant du projet, volontairement identique en FR et en EN : c'est lui
+  // qui apparie les deux versions et qui forme le dernier segment d'URL.
+  // Surtout pas `slug` : le glob() loader d'Astro traite ce nom de champ comme
+  // l'identifiant canonique de l'entrée et exige son unicité dans toute la
+  // collection. Deux fichiers partageant `slug: balafon` sont alors dédupliqués
+  // silencieusement — le build reste vert et la moitié des pages disparaît.
+  project: z.string().regex(/^[a-z0-9-]+$/),
   order: z.number().int().positive(),
   title: z.string(),
   tagline: z.string().max(160),
@@ -29,4 +35,7 @@ export const projectSchema = z.object({
   // écrire. Au-delà de quatre, plus personne ne lit.
   decisions: z.array(decision).min(2).max(4),
   stack: z.array(stackGroup).min(1),
-});
+// `strict` : tout champ inconnu casse le build au lieu d'être silencieusement
+// ignoré. C'est ce qui empêche `slug` de revenir par inadvertance, et ce qui
+// transforme une faute de frappe dans le frontmatter en erreur visible.
+}).strict();

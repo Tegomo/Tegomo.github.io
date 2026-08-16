@@ -5,7 +5,7 @@ import { projectSchema } from './schema';
 function valid() {
   return {
     lang: 'fr',
-    slug: 'balafon',
+    project: 'balafon',
     order: 1,
     title: 'Balafon Media Hub',
     tagline: 'Plateforme de streaming.',
@@ -61,8 +61,14 @@ describe('projectSchema', () => {
     expect(projectSchema.safeParse({ ...valid(), result: 'court' }).success).toBe(false);
   });
 
-  it('refuse une langue hors FR/EN et un slug mal formé', () => {
+  it('refuse une langue hors FR/EN et un identifiant de projet mal formé', () => {
     expect(projectSchema.safeParse({ ...valid(), lang: 'de' }).success).toBe(false);
-    expect(projectSchema.safeParse({ ...valid(), slug: 'Balafon Media' }).success).toBe(false);
+    expect(projectSchema.safeParse({ ...valid(), project: 'Balafon Media' }).success).toBe(false);
+  });
+
+  it("refuse le champ `slug`, réservé par le glob() loader d'Astro", () => {
+    // Nommer ce champ `slug` fait dédupliquer silencieusement les entrées FR/EN
+    // par Astro : le build reste vert et la moitié des pages disparaît.
+    expect(projectSchema.safeParse({ ...valid(), slug: 'balafon' }).success).toBe(false);
   });
 });

@@ -1,6 +1,6 @@
 ---
 lang: fr
-slug: menouh
+project: menouh
 order: 2
 title: Menouh
 tagline: SaaS de gestion d'événements à trois faces — organisateurs, prestataires, invités — conçu pour l'Afrique francophone.

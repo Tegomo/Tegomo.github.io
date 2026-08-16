@@ -1,6 +1,6 @@
 ---
 lang: fr
-slug: juresia
+project: juresia
 order: 3
 title: Juresia
 tagline: Assistant conversationnel sur le droit camerounais — RAG sur corpus juridique réel, avec citation systématique des sources.

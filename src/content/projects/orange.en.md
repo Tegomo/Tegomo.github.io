@@ -1,6 +1,6 @@
 ---
 lang: en
-slug: orange
+project: orange
 order: 4
 title: Orange Ready Party
 tagline: Registration, unique-QR invitation tickets, and door check-in, delivered on cPanel hosting with zero external dependencies.

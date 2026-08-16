@@ -1,6 +1,6 @@
 ---
 lang: fr
-slug: balafon
+project: balafon
 order: 1
 title: Balafon Media Hub
 tagline: Plateforme de streaming radio et TV avec transcodage, CDN et application mobile publiée.

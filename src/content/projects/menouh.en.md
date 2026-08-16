@@ -1,6 +1,6 @@
 ---
 lang: en
-slug: menouh
+project: menouh
 order: 2
 title: Menouh
 tagline: Three-sided event management SaaS — organizers, vendors, guests — built for francophone Africa.
