@@ -6,8 +6,8 @@ title: Orange Ready Party
 tagline: Registration, unique-QR invitation tickets, and door check-in, delivered on cPanel hosting with zero external dependencies.
 client: Orange Cameroon — delivered by McCANN
 year: "2026"
-role: "<!-- À VALIDER : rôle exact -->"
-team: "<!-- À VALIDER : taille d'équipe -->"
+role: "Design and development, from analysis to delivery"
+team: "Sole developer"
 duration: "<!-- À VALIDER : durée -->"
 problem: >-
   Orange Cameroon needed to handle registrations for a brand activation night,

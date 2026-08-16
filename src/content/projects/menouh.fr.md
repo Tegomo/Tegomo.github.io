@@ -6,8 +6,8 @@ title: Menouh
 tagline: SaaS de gestion d'événements à trois faces — organisateurs, prestataires, invités — conçu pour l'Afrique francophone.
 client: Produit personnel
 year: "2026 — en cours"
-role: "<!-- À VALIDER : rôle exact -->"
-team: "<!-- À VALIDER : taille d'équipe -->"
+role: "Conception produit et développement"
+team: "Solo"
 duration: "<!-- À VALIDER : durée -->"
 problem: >-
   Organiser un mariage ou une soirée d'entreprise à Douala se fait aujourd'hui

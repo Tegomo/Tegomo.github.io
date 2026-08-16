@@ -6,8 +6,8 @@ title: Balafon Media Hub
 tagline: Radio and TV streaming platform with transcoding, CDN, and a published mobile app.
 client: Media Balafon Group
 year: "2026"
-role: "<!-- À VALIDER : rôle exact -->"
-team: "<!-- À VALIDER : taille d'équipe -->"
+role: "End-to-end design and development"
+team: "Sole developer"
 duration: "<!-- À VALIDER : durée -->"
 problem: >-
   Media Balafon Group broadcast its radio and television through scattered

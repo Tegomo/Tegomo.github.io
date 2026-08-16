@@ -6,8 +6,8 @@ title: Juresia
 tagline: Conversational assistant over Cameroonian law — RAG on a real legal corpus, with systematic source citation.
 client: Personal product
 year: "2025 — 2026"
-role: "<!-- À VALIDER : rôle exact -->"
-team: "<!-- À VALIDER : taille d'équipe -->"
+role: "Design and development"
+team: "Solo"
 duration: "<!-- À VALIDER : durée -->"
 problem: >-
   In Cameroon, finding the rule that applies to a given situation means already

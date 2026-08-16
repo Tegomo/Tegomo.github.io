@@ -11,8 +11,7 @@ export interface TimelineEntry {
   summary: Bilingual;
 }
 
-// À VALIDER : dates exactes, intitulés de poste et nombre d'années
-// d'expérience doivent correspondre au CV et à LinkedIn.
+// Dates et intitulés repris du CV, confirmés par Armand le 16/08/2026.
 export const timeline: TimelineEntry[] = [
   {
     period: { fr: 'Depuis octobre 2024', en: 'Since October 2024' },
@@ -22,8 +21,8 @@ export const timeline: TimelineEntry[] = [
     },
     org: 'McCANN Douala',
     summary: {
-      fr: "Pilotage de la livraison web et mobile pour les agences de Douala, Abidjan et Dakar. Stratégie IT, coordination des équipes internes et externes, sécurité et protection des données.",
-      en: 'Running web and mobile delivery for the Douala, Abidjan and Dakar offices. IT strategy, coordination of internal and external teams, security and data protection.',
+      fr: "Pilotage de la livraison web et mobile pour les agences de Douala, Abidjan et Dakar. Je prends les projets de développement de bout en bout, de l'analyse à la mise en production. Stratégie IT, sécurité et protection des données.",
+      en: 'Running web and mobile delivery for the Douala, Abidjan and Dakar offices. I take development projects end to end, from analysis through to production. IT strategy, security and data protection.',
     },
   },
   {
@@ -43,8 +42,8 @@ export const timeline: TimelineEntry[] = [
     },
     org: 'TEAM @ SOLUTIONS',
     summary: {
-      fr: "Spécifications fonctionnelles, conception back-end et front-end, intégration de systèmes externes (CRM, ERP), et coordination des parties prenantes jusqu'à la mise en production.",
-      en: 'Functional specifications, back-end and front-end design, integration with external systems (CRM, ERP), and stakeholder coordination through to production.',
+      fr: "Direction d'une équipe de quatre personnes — deux développeurs back-end, un développeur front-end et un intégrateur d'API. Spécifications fonctionnelles, conception back-end et front-end, intégration de systèmes externes (CRM, ERP), et coordination des parties prenantes jusqu'à la mise en production.",
+      en: 'Led a team of four — two back-end developers, one front-end developer and an API integrator. Functional specifications, back-end and front-end design, integration with external systems (CRM, ERP), and stakeholder coordination through to production.',
     },
   },
 ];

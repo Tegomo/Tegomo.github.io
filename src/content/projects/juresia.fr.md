@@ -6,8 +6,8 @@ title: Juresia
 tagline: Assistant conversationnel sur le droit camerounais — RAG sur corpus juridique réel, avec citation systématique des sources.
 client: Produit personnel
 year: "2025 — 2026"
-role: "<!-- À VALIDER : rôle exact -->"
-team: "<!-- À VALIDER : taille d'équipe -->"
+role: "Conception et développement"
+team: "Solo"
 duration: "<!-- À VALIDER : durée -->"
 problem: >-
   Au Cameroun, retrouver la règle applicable à une situation donnée suppose de

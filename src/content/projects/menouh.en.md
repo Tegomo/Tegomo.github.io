@@ -6,8 +6,8 @@ title: Menouh
 tagline: Three-sided event management SaaS — organizers, vendors, guests — built for francophone Africa.
 client: Personal product
 year: "2026 — ongoing"
-role: "<!-- À VALIDER : rôle exact -->"
-team: "<!-- À VALIDER : taille d'équipe -->"
+role: "Product design and development"
+team: "Solo"
 duration: "<!-- À VALIDER : durée -->"
 problem: >-
   Planning a wedding or a corporate event in Douala today runs on a notebook
