@@ -41,7 +41,7 @@ const { Content } = await render(entry);
   <section aria-labelledby="dec">
     <h2 id="dec">{tr('project.decisions')}</h2>
     {d.decisions.map((dec) => (
-      <div>
+      <div class="decision">
         <h3>{dec.title}</h3>
         <p>{dec.body}</p>
       </div>
@@ -56,7 +56,7 @@ const { Content } = await render(entry);
   <section aria-labelledby="stk">
     <h2 id="stk">{tr('project.stack')}</h2>
     {d.stack.map((g) => (
-      <div>
+      <div class="stack-group">
         <h3>{g.group}</h3>
         <ul>{g.items.map((i) => <li>{i}</li>)}</ul>
       </div>
