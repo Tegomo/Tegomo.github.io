@@ -64,6 +64,33 @@ decisions:
       extensions activées ni la variante du moteur — MySQL 8 ou MariaDB. Écrire
       pour les deux cas coûtait quelques dizaines de lignes ; le découvrir la
       veille de l'événement aurait coûté l'événement.
+architecture:
+  rows:
+    - mode: chain
+      nodes:
+        - name: "landing"
+          role: "Inscription de l'invité"
+        - name: "api/rsvp.php"
+          role: "Insertion idempotente"
+    - mode: chain
+      nodes:
+        - name: "scanner"
+          role: "Caméra du staff, à la porte"
+        - name: "api/checkin.php"
+          role: "Marquage de présence"
+    - mode: chain
+      nodes:
+        - name: "index unique"
+          role: "événement + téléphone — le doublon est refusé par le moteur"
+          kind: guard
+        - name: "invitation.php"
+          role: "Imagick, repli GD"
+        - name: "billet png"
+          role: "QR opaque, aucune donnée personnelle"
+          kind: term
+  caption: >-
+    Deux entrées convergent sur la même garde. C'est elle qui tient quand
+    plusieurs centaines de personnes s'inscrivent dans la même demi-heure.
 stack:
   - group: Backend
     items: ["PHP 8", "PDO", "Apache"]

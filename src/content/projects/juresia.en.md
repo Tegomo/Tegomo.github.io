@@ -62,6 +62,37 @@ decisions:
       retrieves and the honesty of what it cites. With the logic behind an API,
       replacing the presentation layer later commits nothing else in the
       system.
+architecture:
+  rows:
+    - mode: chain
+      nodes:
+        - name: "decree pdfs"
+          role: "Official corpus"
+        - name: "extractor"
+          role: "Text and metadata"
+        - name: "chunker"
+          role: "Article, clause — never a fixed size"
+          kind: guard
+    - mode: split
+      label: "Queried in parallel"
+      nodes:
+        - name: "qdrant"
+          role: "Vector similarity — catches rephrasings"
+        - name: "bm25"
+          role: "Lexical — catches the exact reference"
+    - mode: chain
+      nodes:
+        - name: "rank fusion"
+          role: "Reconciles both rankings"
+        - name: "llm"
+          role: "Answer from the retrieved context"
+        - name: "citation parser"
+          role: "Sources extracted and tied back"
+          kind: term
+  caption: >-
+    The split is the trade-off: vector search alone misses a decree number,
+    lexical search alone misses a rephrasing. In law, users do both within
+    the same conversation.
 stack:
   - group: Backend
     items: ["Python", "FastAPI", "SQLAlchemy", "Pydantic", "Celery"]

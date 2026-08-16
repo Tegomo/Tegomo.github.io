@@ -55,6 +55,28 @@ decisions:
       but the budget is the number an organizer makes decisions on: two open
       tabs showing two different totals is all it takes to lose trust in the
       entire product.
+architecture:
+  rows:
+    - mode: chain
+      nodes:
+        - name: "favorite"
+          role: "Vendor shortlisted"
+        - name: "comparator"
+          role: "Side by side, quotes included"
+        - name: "confirmed"
+          role: "Committed to the budget"
+          kind: term
+    - mode: chain
+      nodes:
+        - name: "budget engine"
+          role: "Total, committed, paid, available — computed server-side"
+          kind: guard
+        - name: "simulation"
+          role: "Impact shown before committing"
+  caption: >-
+    The loop is the product. Summing client-side would have been smoother,
+    but two open tabs showing two different totals is all it takes to lose
+    trust in everything else.
 stack:
   - group: Backend
     items: ["NestJS 11", "Prisma 6", "PostgreSQL 16", "JWT", "bcrypt"]

@@ -1,6 +1,7 @@
 ---
 import { t, type Locale } from '../i18n/utils';
 import { render, type CollectionEntry } from 'astro:content';
+import Architecture from './Architecture.astro';
 
 interface Props { entry: CollectionEntry<'projects'>; locale: Locale }
 const { entry, locale } = Astro.props;
@@ -36,6 +37,7 @@ const { Content } = await render(entry);
   <section aria-labelledby="built">
     <h2 id="built">{tr('project.built')}</h2>
     <Content />
+    {d.architecture && <Architecture arch={d.architecture} />}
   </section>
 
   <section aria-labelledby="dec">

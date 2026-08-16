@@ -66,6 +66,37 @@ decisions:
       ce qu'il récupère et à l'honnêteté de ce qu'il cite. La logique restant
       derrière une API, remplacer la couche de présentation plus tard n'engage
       rien du reste du système.
+architecture:
+  rows:
+    - mode: chain
+      nodes:
+        - name: "décrets pdf"
+          role: "Corpus officiel"
+        - name: "extracteur"
+          role: "Texte et métadonnées"
+        - name: "découpeur"
+          role: "Article, alinéa — jamais une taille fixe"
+          kind: guard
+    - mode: split
+      label: "Interrogés en parallèle"
+      nodes:
+        - name: "qdrant"
+          role: "Similarité vectorielle — capte les reformulations"
+        - name: "bm25"
+          role: "Lexical — capte la référence exacte"
+    - mode: chain
+      nodes:
+        - name: "fusion de rangs"
+          role: "Réconcilie les deux classements"
+        - name: "llm"
+          role: "Réponse depuis le contexte"
+        - name: "analyseur de citations"
+          role: "Sources extraites et rattachées"
+          kind: term
+  caption: >-
+    La bifurcation est l'arbitrage : le vectoriel seul rate un numéro de
+    décret, le lexical seul rate une reformulation. En droit, l'utilisateur
+    fait les deux dans la même conversation.
 stack:
   - group: Backend
     items: ["Python", "FastAPI", "SQLAlchemy", "Pydantic", "Celery"]

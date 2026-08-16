@@ -16,6 +16,25 @@ const decision = z.object({
   rejected: z.string().optional(),
 });
 
+/* Schéma d'architecture.
+   Le modèle décrit des rangs plutôt qu'un graphe libre : les quatre systèmes
+   n'ont pas la même forme — chaîne, bifurcation puis fusion, convergence,
+   boucle — et c'est la forme qui porte l'information. Un rang `chain` se lit
+   de gauche à droite ; un rang `split` montre des branches parallèles. */
+const archNode = z.object({
+  name: z.string(),
+  role: z.string(),
+  // `guard` marque le nœud où se joue l'arbitrage, `term` le point d'arrivée.
+  // Rendu par une bordure ET une description : jamais la couleur seule.
+  kind: z.enum(['step', 'guard', 'term']).optional(),
+});
+
+const archRow = z.object({
+  mode: z.enum(['chain', 'split']),
+  label: z.string().optional(),
+  nodes: z.array(archNode).min(1),
+});
+
 export const projectSchema = z.object({
   lang: z.enum(['fr', 'en']),
   // Identifiant du projet, volontairement identique en FR et en EN : c'est lui
@@ -40,6 +59,10 @@ export const projectSchema = z.object({
   // dessous, le case study n'a rien à raconter qu'un junior ne pourrait
   // écrire. Au-delà de quatre, plus personne ne lit.
   decisions: z.array(decision).min(2).max(4),
+  architecture: z.object({
+    rows: z.array(archRow).min(1),
+    caption: z.string().min(40),
+  }).optional(),
   stack: z.array(stackGroup).min(1),
 // `strict` : tout champ inconnu casse le build au lieu d'être silencieusement
 // ignoré. C'est ce qui empêche `slug` de revenir par inadvertance, et ce qui

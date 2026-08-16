@@ -1,0 +1,28 @@
+---
+import type { CollectionEntry } from 'astro:content';
+
+type Arch = NonNullable<CollectionEntry<'projects'>['data']['architecture']>;
+interface Props { arch: Arch }
+const { arch } = Astro.props;
+---
+<figure class="arch">
+  {arch.rows.map((row, i) => (
+    <>
+      {/* Connecteur vertical entre deux rangs. Le premier rang n'en a pas. */}
+      {i > 0 && <div class="flow-down" aria-hidden="true"></div>}
+      {row.label && <p class="row-label">{row.label}</p>}
+      <div class={row.mode === 'split' ? 'split' : 'chain'}>
+        {row.nodes.map((node, j) => (
+          <>
+            {row.mode === 'chain' && j > 0 && <div class="link" aria-hidden="true"></div>}
+            <div class={`node-box${node.kind && node.kind !== 'step' ? ` ${node.kind}` : ''}`}>
+              <p class="n">{node.name}</p>
+              <p class="d">{node.role}</p>
+            </div>
+          </>
+        ))}
+      </div>
+    </>
+  ))}
+  <figcaption>{arch.caption}</figcaption>
+</figure>

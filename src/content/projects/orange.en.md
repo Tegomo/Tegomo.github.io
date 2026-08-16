@@ -62,6 +62,33 @@ decisions:
       variant — MySQL 8 or MariaDB. Writing for both cases cost a few dozen
       lines; discovering the difference the day before the event would have
       cost the event.
+architecture:
+  rows:
+    - mode: chain
+      nodes:
+        - name: "landing"
+          role: "Guest registration"
+        - name: "api/rsvp.php"
+          role: "Idempotent insert"
+    - mode: chain
+      nodes:
+        - name: "scanner"
+          role: "Staff phone camera, at the door"
+        - name: "api/checkin.php"
+          role: "Attendance marking"
+    - mode: chain
+      nodes:
+        - name: "unique index"
+          role: "event + phone — the duplicate is refused by the engine"
+          kind: guard
+        - name: "invitation.php"
+          role: "Imagick, GD fallback"
+        - name: "ticket png"
+          role: "Opaque QR, no personal data"
+          kind: term
+  caption: >-
+    Two entry points converge on the same guard. That is what holds when
+    several hundred people register within the same half hour.
 stack:
   - group: Backend
     items: ["PHP 8", "PDO", "Apache"]

@@ -56,6 +56,28 @@ decisions:
       et plus fluide à l'usage, mais le budget est le chiffre sur lequel un
       organisateur prend ses décisions : deux onglets ouverts et deux totaux
       divergents suffisent à faire perdre confiance dans tout le produit.
+architecture:
+  rows:
+    - mode: chain
+      nodes:
+        - name: "favori"
+          role: "Prestataire repéré"
+        - name: "comparateur"
+          role: "Côte à côte, devis intégrés"
+        - name: "confirmé"
+          role: "Engagement au budget"
+          kind: term
+    - mode: chain
+      nodes:
+        - name: "moteur budgétaire"
+          role: "Total, engagé, payé, disponible — calculé côté serveur"
+          kind: guard
+        - name: "simulation"
+          role: "L'impact s'affiche avant de valider"
+  caption: >-
+    La boucle est le produit. Faire la somme côté client aurait été plus
+    fluide, mais deux onglets ouverts et deux totaux divergents suffisent à
+    faire perdre confiance dans tout le reste.
 stack:
   - group: Backend
     items: ["NestJS 11", "Prisma 6", "PostgreSQL 16", "JWT", "bcrypt"]

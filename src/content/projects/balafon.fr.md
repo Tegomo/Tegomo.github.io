@@ -52,6 +52,30 @@ decisions:
       d'une complexité d'exploitation qu'aucune équipe sur place ne pouvait
       absorber. Swarm couvre le déploiement continu, les volumes persistants et
       le redémarrage automatique, ce qui correspond exactement au besoin réel.
+architecture:
+  rows:
+    - mode: chain
+      nodes:
+        - name: "flux entrant"
+          role: "Direct radio et TV"
+        - name: "ffmpeg-puller"
+          role: "Capte et normalise les flux"
+        - name: "video-encoder"
+          role: "Rendus multi-qualités"
+          kind: guard
+    - mode: chain
+      nodes:
+        - name: "nginx-hls"
+          role: "Sert les segments"
+        - name: "BunnyCDN"
+          role: "Distribution"
+        - name: "web · flutter"
+          role: "iOS, Android, navigateur"
+          kind: term
+  caption: >-
+    Une chaîne, un service par responsabilité. Le canal est hostile d'un bout
+    à l'autre : c'est l'encodeur multi-qualités qui absorbe l'instabilité,
+    pas le lecteur.
 stack:
   - group: Backend
     items: ["Node.js", "Express", "Prisma", "PostgreSQL", "Redis"]
