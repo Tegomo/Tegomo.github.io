@@ -5,9 +5,9 @@ type Level = Extract<UIKey, 'stack.daily' | 'stack.solid' | 'stack.familiar'>;
 export interface StackItem { name: string; level: Level }
 export interface StackGroup { group: { fr: string; en: string }; items: StackItem[] }
 
-// À VALIDER : les niveaux ci-dessous sont une proposition. Une compétence
-// surdéclarée se paie en entretien technique, à un coût très supérieur au
-// gain d'affichage.
+// Niveaux confirmés par Armand le 16/08/2026. Une compétence surdéclarée se
+// paie en entretien technique, à un coût très supérieur au gain d'affichage :
+// ces mentions sont volontairement conservatrices.
 export const stack: StackGroup[] = [
   {
     group: { fr: 'Frontend', en: 'Frontend' },
@@ -27,7 +27,9 @@ export const stack: StackGroup[] = [
       { name: 'PostgreSQL', level: 'stack.daily' },
       { name: 'Prisma', level: 'stack.solid' },
       { name: 'Redis', level: 'stack.solid' },
-      { name: 'PHP / Laravel', level: 'stack.familiar' },
+      // Orange Ready Party a été livré entièrement en PHP 8 (PDO, Imagick/GD)
+      // en une journée : « notions » sous-évaluait nettement.
+      { name: 'PHP / Laravel', level: 'stack.solid' },
     ],
   },
   {
