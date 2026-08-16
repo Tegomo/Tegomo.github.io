@@ -8,7 +8,7 @@ client: Media Balafon Group
 year: "2026"
 role: "Conception et développement de bout en bout"
 team: "Seul développeur"
-duration: "<!-- À VALIDER : durée -->"
+duration: "Trois mois, livré en juin 2026"
 problem: >-
   Media Balafon Group diffusait sa radio et sa télévision par des canaux
   dispersés, sans point d'accès unique ni moyen de monétiser son audience.

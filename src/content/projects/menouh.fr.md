@@ -8,7 +8,7 @@ client: Produit personnel
 year: "2026 — en cours"
 role: "Conception produit et développement"
 team: "Solo"
-duration: "<!-- À VALIDER : durée -->"
+duration: "En cours depuis août 2026"
 problem: >-
   Organiser un mariage ou une soirée d'entreprise à Douala se fait aujourd'hui
   au carnet et à WhatsApp : le budget vit dans un tableur, les prestataires se

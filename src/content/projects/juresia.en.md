@@ -8,7 +8,7 @@ client: Personal product
 year: "2025 — 2026"
 role: "Design and development"
 team: "Solo"
-duration: "<!-- À VALIDER : durée -->"
+duration: "November 2025 – January 2026"
 problem: >-
   In Cameroon, finding the rule that applies to a given situation means already
   knowing which decree to look in. The texts exist, published as scattered

@@ -8,7 +8,7 @@ client: Personal product
 year: "2026 — ongoing"
 role: "Product design and development"
 team: "Solo"
-duration: "<!-- À VALIDER : durée -->"
+duration: "Ongoing since August 2026"
 problem: >-
   Planning a wedding or a corporate event in Douala today runs on a notebook
   and WhatsApp: the budget lives in a spreadsheet, vendors are found by word of

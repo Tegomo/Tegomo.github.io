@@ -8,7 +8,7 @@ client: Media Balafon Group
 year: "2026"
 role: "End-to-end design and development"
 team: "Sole developer"
-duration: "<!-- À VALIDER : durée -->"
+duration: "Three months, delivered June 2026"
 problem: >-
   Media Balafon Group broadcast its radio and television through scattered
   channels, with no single point of access and no way to monetize its

@@ -8,7 +8,7 @@ client: Orange Cameroun — réalisation McCANN
 year: "2026"
 role: "Conception et développement, de l'analyse à la livraison"
 team: "Seul développeur"
-duration: "<!-- À VALIDER : durée -->"
+duration: "Une journée"
 problem: >-
   Orange Cameroun devait gérer les inscriptions à une soirée d'activation, en
   envoyer une invitation nominative à chaque inscrit et contrôler les entrées

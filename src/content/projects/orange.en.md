@@ -8,7 +8,7 @@ client: Orange Cameroon — delivered by McCANN
 year: "2026"
 role: "Design and development, from analysis to delivery"
 team: "Sole developer"
-duration: "<!-- À VALIDER : durée -->"
+duration: "One day"
 problem: >-
   Orange Cameroon needed to handle registrations for a brand activation night,
   send every registrant a personalized invitation, and control entry on the

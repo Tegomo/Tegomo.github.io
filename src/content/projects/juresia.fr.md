@@ -8,7 +8,7 @@ client: Produit personnel
 year: "2025 — 2026"
 role: "Conception et développement"
 team: "Solo"
-duration: "<!-- À VALIDER : durée -->"
+duration: "Novembre 2025 – janvier 2026"
 problem: >-
   Au Cameroun, retrouver la règle applicable à une situation donnée suppose de
   savoir dans quel décret la chercher. Les textes existent, publiés en PDF et
