@@ -43,6 +43,12 @@ const shot = z.object({
   alt: z.string().min(15),
   width: z.number().int().positive(),
   height: z.number().int().positive(),
+  // Légende visible, courte. Distincte de `alt`, qui décrit l'image pour qui
+  // ne la voit pas : la même chaîne ne peut pas faire les deux métiers.
+  caption: z.string().optional(),
+  // Surface d'où vient la capture. Explicite plutôt que déduite de la largeur :
+  // c'est le regroupement qui donne sa lisibilité à la galerie.
+  surface: z.enum(['web', 'mobile']).optional(),
 });
 
 /* Liens publics vérifiables — site en ligne, fiche App Store, fiche Play

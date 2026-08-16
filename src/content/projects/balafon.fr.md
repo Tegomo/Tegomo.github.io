@@ -30,28 +30,40 @@ cover:
 gallery:
   - src: /img/balafon/balafon-web-bibliotheque.webp
     alt: "Bibliotheque du site : reprise de lecture, programmes, podcasts et replays"
-    width: 1100
-    height: 2705
+    width: 760
+    height: 523
+    caption: "Bibliothèque — reprise de lecture, podcasts, replays"
+    surface: web
   - src: /img/balafon/balafon-web-grille.webp
     alt: "Grille des programmes radio et TV, filtrable par jour et par tranche horaire"
-    width: 1100
-    height: 1162
+    width: 760
+    height: 523
+    caption: "Grille des programmes, filtrable par jour"
+    surface: web
   - src: /img/balafon/balafon-web-animateurs.webp
     alt: "Page des animateurs du groupe, une fiche par talent"
-    width: 1100
-    height: 1995
+    width: 760
+    height: 523
+    caption: "Les animateurs du groupe"
+    surface: web
   - src: /img/balafon/balafon-app-radio.webp
     alt: "Application mobile : ecoute de la radio en direct"
-    width: 498
-    height: 1080
+    width: 420
+    height: 911
+    caption: "Direct radio"
+    surface: mobile
   - src: /img/balafon/balafon-app-bibliotheque.webp
     alt: "Application mobile : replays, podcasts et favoris"
-    width: 498
-    height: 1080
+    width: 420
+    height: 911
+    caption: "Replays et favoris"
+    surface: mobile
   - src: /img/balafon/balafon-app-actus.webp
     alt: "Application mobile : fil d'actualites avec filtres par rubrique"
-    width: 498
-    height: 1080
+    width: 420
+    height: 911
+    caption: "Fil d'actualités"
+    surface: mobile
 links:
   - label: "Le site en ligne"
     url: https://balafon.media

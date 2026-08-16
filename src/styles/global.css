@@ -123,6 +123,13 @@ html.js article > section {
 html.js main > section.seen,
 html.js article > section.seen { opacity: 1; transform: none; }
 
+/* Déjà visible au chargement : aucune transition. */
+html.js main > section.instant,
+html.js article > section.instant,
+.decision.instant { transition: none; }
+.decision.instant .fork .draw { transition: none; }
+.decision.instant .fork .node { transition: none; opacity: 1; }
+
 /* --- En-tête ------------------------------------------------------------- */
 
 header { padding-block: 1.25rem; border-block-end: 1px solid var(--line); }
@@ -351,14 +358,53 @@ article small { font-family: var(--mono); font-size: 0.75rem; color: var(--muted
   background: var(--panel);
 }
 
-.shots { display: grid; gap: 0.75rem; margin-block-start: 2rem; }
-.shots figure { margin: 0; }
+/* Galerie : deux groupes nommés — web et mobile — plutôt qu'un empilement.
+   Chaque capture porte un cadre, un rapport de forme constant et une légende.
+   Sans regroupement ni légende, on livre un dossier de fichiers, pas une
+   galerie : le lecteur ne sait pas ce qu'il regarde. */
 
-/* Les captures de page entière sont très hautes. On en montre le haut plutôt
-   que de les écraser sur toute la longueur du document. */
-.shot-wide img { max-height: 420px; object-fit: cover; object-position: top; }
+.gallery { margin-block-start: 2.5rem; }
+.g-group + .g-group { margin-block-start: 2.5rem; }
 
-.shots-phones { display: grid; grid-template-columns: repeat(auto-fit, minmax(9rem, 1fr)); gap: 0.75rem; }
+.g-label {
+  display: flex;
+  align-items: center;
+  gap: 0.875rem;
+  font-family: var(--mono);
+  font-size: var(--label);
+  font-weight: 400;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+  color: var(--muted);
+  margin-block-end: 1rem;
+}
+.g-label::after { content: ""; flex: 1; height: 1px; background: var(--line); }
+
+.g-grid { display: grid; gap: 1rem; }
+.g-web .g-grid { grid-template-columns: repeat(auto-fit, minmax(17rem, 1fr)); }
+.g-mobile .g-grid { grid-template-columns: repeat(auto-fit, minmax(8.5rem, 1fr)); }
+
+.gallery figure { margin: 0; }
+.gallery .frame { display: block; border: 1px solid var(--line); background: var(--panel); overflow: hidden; }
+.gallery img { display: block; width: 100%; }
+
+/* Le rapport de forme est porté par le cadre, jamais par l'image.
+   Sur une `img`, `aspect-ratio` ne l'emporte pas sur le ratio intrinsèque
+   déclaré par les attributs width/height : la boîte gardait 1100×2705 et
+   `object-fit: cover` recadrait latéralement, coupant les bords gauche et
+   droit de chaque capture. Le cadre impose la boîte, l'image la remplit. */
+.g-web .frame { aspect-ratio: 16 / 11; }
+.g-web img { height: 100%; object-fit: cover; object-position: top center; }
+.g-mobile img { height: auto; }
+
+.gallery figcaption {
+  font-family: var(--mono);
+  font-size: 0.6875rem;
+  letter-spacing: 0.04em;
+  line-height: 1.5;
+  color: var(--muted);
+  margin-block-start: 0.625rem;
+}
 
 /* --- Schéma d'architecture ----------------------------------------------
    L'illustration d'un portfolio d'ingénieur, c'est l'architecture réelle :

@@ -89,8 +89,23 @@ const selfHref = new URL(path, Astro.site).href;
           });
         }, { threshold: 0.15, rootMargin: '0px 0px -6% 0px' });
 
-        blocks.forEach(function (el) { io.observe(el); });
-        decisions.forEach(function (el) { io.observe(el); });
+        // Ce qui est déjà dans la fenêtre au chargement s'affiche
+        // immédiatement, sans transition. Faire apparaître en fondu un
+        // contenu que le lecteur regarde déjà n'apporte rien, et cela coûte
+        // très cher au Speed Index : 10,5 s sur mobile avant ce correctif,
+        // pour un LCP pourtant à 1,0 s.
+        function reveal(el) {
+          if (el.getBoundingClientRect().top < innerHeight) {
+            el.classList.add('instant', 'seen');
+            el.querySelectorAll('.fork .draw').forEach(function (p) {
+              if (!p.classList.contains('p-no')) p.style.strokeDashoffset = '0';
+            });
+            return;
+          }
+          io.observe(el);
+        }
+        blocks.forEach(reveal);
+        decisions.forEach(reveal);
       })();
     </script>
   </body>

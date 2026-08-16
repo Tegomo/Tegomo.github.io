@@ -1,0 +1,42 @@
+---
+import type { CollectionEntry } from 'astro:content';
+import { t, type Locale } from '../i18n/utils';
+
+type Shot = NonNullable<CollectionEntry<'projects'>['data']['gallery']>[number];
+interface Props { shots: Shot[]; locale: Locale }
+const { shots, locale } = Astro.props;
+const tr = t(locale);
+
+// Regroupement par surface. `surface` est déclaré dans le contenu ; à défaut,
+// la largeur départage — une capture de téléphone fait moins de 800 px.
+const groups = (['web', 'mobile'] as const)
+  .map((surface) => ({
+    surface,
+    items: shots.filter((s) => (s.surface ?? (s.width >= 800 ? 'web' : 'mobile')) === surface),
+  }))
+  .filter((g) => g.items.length > 0);
+---
+<div class="gallery">
+  {groups.map((g) => (
+    <section class={`g-group g-${g.surface}`} aria-label={tr(`gallery.${g.surface}`)}>
+      <h3 class="g-label">{tr(`gallery.${g.surface}`)}</h3>
+      <div class="g-grid">
+        {g.items.map((s) => (
+          <figure>
+            <span class="frame">
+              <img
+                src={s.src}
+                alt={s.alt}
+                width={s.width}
+                height={s.height}
+                loading="lazy"
+                decoding="async"
+              />
+            </span>
+            {s.caption && <figcaption>{s.caption}</figcaption>}
+          </figure>
+        ))}
+      </div>
+    </section>
+  ))}
+</div>

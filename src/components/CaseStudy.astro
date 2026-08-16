@@ -2,6 +2,7 @@
 import { t, type Locale } from '../i18n/utils';
 import { render, type CollectionEntry } from 'astro:content';
 import Architecture from './Architecture.astro';
+import Gallery from './Gallery.astro';
 
 interface Props { entry: CollectionEntry<'projects'>; locale: Locale }
 const { entry, locale } = Astro.props;
@@ -61,27 +62,8 @@ const { Content } = await render(entry);
     <Content />
     {d.architecture && <Architecture arch={d.architecture} />}
 
-    {d.gallery && (
-      <div class="shots">
-        {/* Les captures larges se lisent empilées, les captures de téléphone
-            côte à côte : mêler les deux rapports de forme dans une seule
-            grille produirait des bandes vides. */}
-        {d.gallery.filter((s) => s.width >= 800).map((s) => (
-          <figure class="shot-wide">
-            <img src={s.src} alt={s.alt} width={s.width} height={s.height} loading="lazy" decoding="async" />
-          </figure>
-        ))}
-        {d.gallery.some((s) => s.width < 800) && (
-          <div class="shots-phones">
-            {d.gallery.filter((s) => s.width < 800).map((s) => (
-              <figure>
-                <img src={s.src} alt={s.alt} width={s.width} height={s.height} loading="lazy" decoding="async" />
-              </figure>
-            ))}
-          </div>
-        )}
-      </div>
-    )}
+    {d.gallery && <Gallery shots={d.gallery} locale={locale} />}
+
   </section>
 
   <section aria-labelledby="dec">
