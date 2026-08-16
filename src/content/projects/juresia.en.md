@@ -70,8 +70,7 @@ stack:
 Juresia is a set of containerized services built around a single chain: ingest,
 index, retrieve, answer with citations.
 
-**Ingestion** starts from decree PDFs — <!-- À VALIDER : volume exact du
-corpus indexé --> collected automatically from official sources. A detector
+**Ingestion** starts from decree PDFs collected automatically from official sources. A detector
 identifies the document type, an extractor pulls the text, and the chunker
 applies the text's legal boundaries before honoring the segment size limit.
 Long-running work goes through Celery workers, so uploading a document never

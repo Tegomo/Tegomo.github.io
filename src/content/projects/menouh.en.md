@@ -41,15 +41,6 @@ decisions:
       sides. Three databases would have turned every cross-role interaction
       into inter-service synchronization, for isolation benefits a product at
       this stage simply doesn't need.
-  - title: Mobile Money as the primary rail, through an aggregator
-    body: >-
-      <!-- À VALIDER --> Payments are designed around MTN MoMo and Orange
-      Money, with card as the secondary case — the exact inverse of Western
-      SaaS. The integration goes through an aggregator exposing a unified API
-      rather than direct connections to each operator: one integration to write
-      and maintain, at the cost of a commission and a dependency, isolated
-      behind a `PaymentProvider` abstraction. The architectural decision is
-      settled; implementation is scheduled for V1.x.
   - title: Server-side budget engine
     body: >-
       Budget math — total, committed, paid, available — is computed by the API,

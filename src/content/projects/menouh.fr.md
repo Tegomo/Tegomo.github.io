@@ -42,15 +42,6 @@ decisions:
       un devis relie les deux faces. Trois bases auraient transformé chaque
       interaction entre rôles en synchronisation inter-services, pour un
       bénéfice d'isolation dont un produit à ce stade n'a aucun besoin.
-  - title: Mobile Money comme rail principal, via un agrégateur
-    body: >-
-      <!-- À VALIDER --> Le paiement est conçu autour de MTN MoMo et Orange
-      Money, la carte bancaire n'étant qu'un cas secondaire — l'inverse exact
-      des SaaS occidentaux. L'intégration passe par un agrégateur exposant une
-      API unifiée plutôt que par des connexions directes à chaque opérateur :
-      une seule intégration à écrire et à maintenir, au prix d'une commission
-      et d'une dépendance, isolée derrière une abstraction `PaymentProvider`.
-      Décision d'architecture arrêtée ; l'implémentation est planifiée en V1.x.
   - title: Moteur budgétaire côté serveur
     body: >-
       Le calcul du budget — total, engagé, payé, disponible — est fait par

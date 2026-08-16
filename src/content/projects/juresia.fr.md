@@ -74,8 +74,7 @@ stack:
 Juresia est un ensemble de services conteneurisés articulés autour d'une seule
 chaîne : ingérer, indexer, récupérer, répondre en citant.
 
-L'**ingestion** part de PDF de décrets — <!-- À VALIDER : volume exact du
-corpus indexé --> collectés automatiquement depuis les sources officielles.
+L'**ingestion** part de PDF de décrets collectés automatiquement depuis les sources officielles.
 Un détecteur identifie le type de document, un extracteur en tire le texte, et
 le découpeur applique les frontières juridiques du texte avant de respecter la
 limite de taille des segments. Les traitements longs passent par des workers
