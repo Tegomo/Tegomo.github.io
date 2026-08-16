@@ -20,12 +20,12 @@ problem: >-
 result: >-
   The platform is in production at api.balafon.media and stream.balafon.cm.
   The mobile app is published on iOS and Android at version 1.3.3. Live
-  broadcast, on-demand catalog, subscriptions, and offline downloads all run
-  on the same back-end codebase.
+  broadcast, on-demand catalog, and subscriptions all run on the same back-end
+  codebase.
 decisions:
   - title: HLS over progressive streaming
     body: >-
-      <!-- À VALIDER --> Live broadcast and catalog are served over HLS, with
+      Live broadcast and catalog are served over HLS, with
       a dedicated nginx service and an encoder producing multiple quality
       renditions. Progressive streaming would have been simpler to set up,
       but it imposes a fixed quality: on an African mobile connection, that
@@ -33,23 +33,15 @@ decisions:
       Adaptive bitrate was the only acceptable option.
   - title: Self-hosted transcoding pipeline
     body: >-
-      <!-- À VALIDER --> Encoding is handled by in-house ffmpeg services
+      Encoding is handled by in-house ffmpeg services
       (ffmpeg-puller, video-encoder) rather than a managed service such as
       MediaConvert. The deciding factor is cost: a managed service's
       per-minute-encoded pricing is calibrated for Western advertising
       revenue and doesn't hold up against a Cameroonian media group's
       economics. In exchange, running the pipeline is on us.
-  - title: Offline downloads as a first-class feature
-    body: >-
-      <!-- À VALIDER --> The mobile app stores downloaded content locally via
-      Hive, with encryption and expiry tied to the subscription. This isn't a
-      convenience feature: in the target market, data plans are expensive and
-      users download over Wi-Fi to consume content offline. Treating this as
-      a secondary case would have produced a service unusable for a large
-      share of the audience.
   - title: Docker Swarm over Kubernetes
     body: >-
-      <!-- À VALIDER --> Orchestration runs on Docker Swarm. Kubernetes would
+      Orchestration runs on Docker Swarm. Kubernetes would
       have brought elasticity the platform didn't need, at the cost of
       operational complexity no team on the ground could absorb. Swarm covers
       continuous deployment, persistent volumes, and automatic restarts,
@@ -60,7 +52,7 @@ stack:
   - group: Web
     items: ["React", "TypeScript", "Vite"]
   - group: Mobile
-    items: ["Flutter", "Riverpod", "go_router", "dio", "Hive"]
+    items: ["Flutter", "Riverpod", "go_router", "dio"]
   - group: Média
     items: ["HLS", "ffmpeg", "nginx-rtmp", "BunnyCDN", "Cloudinary"]
   - group: Infra

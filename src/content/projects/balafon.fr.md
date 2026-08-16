@@ -20,12 +20,12 @@ problem: >-
 result: >-
   La plateforme est en production sur api.balafon.media et stream.balafon.cm.
   L'application mobile est publiée sur iOS et Android en version 1.3.3. Le
-  direct, le catalogue à la demande, les abonnements et le téléchargement
-  hors-ligne fonctionnent sur une même base de code back-end.
+  direct, le catalogue à la demande et les abonnements fonctionnent sur une
+  même base de code back-end.
 decisions:
   - title: HLS plutôt que diffusion progressive
     body: >-
-      <!-- À VALIDER --> Le direct et le catalogue sont servis en HLS, avec un
+      Le direct et le catalogue sont servis en HLS, avec un
       service nginx dédié et un encodeur qui produit plusieurs qualités. La
       diffusion progressive aurait été plus simple à mettre en place, mais elle
       impose une qualité fixe : sur une connexion mobile africaine, cela signifie
@@ -33,23 +33,15 @@ decisions:
       permanentes. Le débit adaptatif était la seule option acceptable.
   - title: Pipeline de transcodage autohébergé
     body: >-
-      <!-- À VALIDER --> L'encodage est assuré par des services ffmpeg maison
+      L'encodage est assuré par des services ffmpeg maison
       (ffmpeg-puller, video-encoder) plutôt que par un service managé de type
       MediaConvert. Le facteur décisif est le coût : la tarification à la minute
       encodée d'un service managé est calculée pour des revenus publicitaires
       occidentaux et ne tient pas face au modèle économique d'un groupe média
       camerounais. En contrepartie, l'exploitation du pipeline est à notre charge.
-  - title: Téléchargement hors-ligne comme fonctionnalité de premier plan
-    body: >-
-      <!-- À VALIDER --> L'application mobile stocke les contenus téléchargés
-      localement via Hive, avec gestion du chiffrement et de l'expiration liée à
-      l'abonnement. Ce n'est pas un confort : sur le marché visé, les forfaits de
-      données sont chers et les utilisateurs téléchargent en Wi-Fi pour consommer
-      hors connexion. Traiter ce cas comme secondaire aurait produit un service
-      inutilisable pour une grande partie de l'audience.
   - title: Docker Swarm plutôt que Kubernetes
     body: >-
-      <!-- À VALIDER --> L'orchestration repose sur Docker Swarm. Kubernetes
+      L'orchestration repose sur Docker Swarm. Kubernetes
       apportait une élasticité dont la plateforme n'avait pas besoin, au prix
       d'une complexité d'exploitation qu'aucune équipe sur place ne pouvait
       absorber. Swarm couvre le déploiement continu, les volumes persistants et
@@ -60,7 +52,7 @@ stack:
   - group: Web
     items: ["React", "TypeScript", "Vite"]
   - group: Mobile
-    items: ["Flutter", "Riverpod", "go_router", "dio", "Hive"]
+    items: ["Flutter", "Riverpod", "go_router", "dio"]
   - group: Média
     items: ["HLS", "ffmpeg", "nginx-rtmp", "BunnyCDN", "Cloudinary"]
   - group: Infra
