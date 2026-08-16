@@ -1,0 +1,20 @@
+---
+import { getCollection } from 'astro:content';
+import Base from '../../../layouts/Base.astro';
+import CaseStudy from '../../../components/CaseStudy.astro';
+
+export async function getStaticPaths() {
+  const entries = await getCollection('projects', (e) => e.data.lang === 'en');
+  return entries.map((entry) => ({ params: { slug: entry.data.project }, props: { entry } }));
+}
+
+const { entry } = Astro.props;
+---
+<Base
+  locale="en"
+  title={`${entry.data.title} — Armand Tegomo`}
+  description={entry.data.tagline}
+  path={`/en/projects/${entry.data.project}`}
+>
+  <CaseStudy entry={entry} locale="en" />
+</Base>

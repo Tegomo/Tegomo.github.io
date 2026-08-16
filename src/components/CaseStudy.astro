@@ -1,0 +1,66 @@
+---
+import { t, type Locale } from '../i18n/utils';
+import { render, type CollectionEntry } from 'astro:content';
+
+interface Props { entry: CollectionEntry<'projects'>; locale: Locale }
+const { entry, locale } = Astro.props;
+const tr = t(locale);
+const d = entry.data;
+
+// Content Layer API : `render(entry)` importé de `astro:content`.
+// L'ancienne forme `entry.render()` ne fonctionne pas avec le glob() loader.
+const { Content } = await render(entry);
+---
+<article>
+  <header>
+    <h1>{d.title}</h1>
+    <p>{d.tagline}</p>
+  </header>
+
+  <section aria-labelledby="ctx">
+    <h2 id="ctx">{tr('project.context')}</h2>
+    <dl>
+      <dt>{tr('project.client')}</dt><dd>{d.client}</dd>
+      <dt>{tr('project.year')}</dt><dd>{d.year}</dd>
+      <dt>{tr('project.role')}</dt><dd>{d.role}</dd>
+      <dt>{tr('project.team')}</dt><dd>{d.team}</dd>
+      <dt>{tr('project.duration')}</dt><dd>{d.duration}</dd>
+    </dl>
+  </section>
+
+  <section aria-labelledby="pb">
+    <h2 id="pb">{tr('project.problem')}</h2>
+    <p>{d.problem}</p>
+  </section>
+
+  <section aria-labelledby="built">
+    <h2 id="built">{tr('project.built')}</h2>
+    <Content />
+  </section>
+
+  <section aria-labelledby="dec">
+    <h2 id="dec">{tr('project.decisions')}</h2>
+    {d.decisions.map((dec) => (
+      <div>
+        <h3>{dec.title}</h3>
+        <p>{dec.body}</p>
+      </div>
+    ))}
+  </section>
+
+  <section aria-labelledby="res">
+    <h2 id="res">{tr('project.result')}</h2>
+    <p>{d.result}</p>
+  </section>
+
+  <section aria-labelledby="stk">
+    <h2 id="stk">{tr('project.stack')}</h2>
+    {d.stack.map((g) => (
+      <div>
+        <h3>{g.group}</h3>
+        <ul>{g.items.map((i) => <li>{i}</li>)}</ul>
+      </div>
+    ))}
+    <p><small>{tr('project.noCodeLink')}</small></p>
+  </section>
+</article>
