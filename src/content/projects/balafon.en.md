@@ -53,7 +53,7 @@ stack:
     items: ["React", "TypeScript", "Vite"]
   - group: Mobile
     items: ["Flutter", "Riverpod", "go_router", "dio"]
-  - group: Média
+  - group: Media
     items: ["HLS", "ffmpeg", "nginx-rtmp", "BunnyCDN", "Cloudinary"]
   - group: Infra
     items: ["Docker", "Docker Swarm", "Nginx"]
