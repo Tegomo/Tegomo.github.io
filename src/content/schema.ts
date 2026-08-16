@@ -35,6 +35,25 @@ const archRow = z.object({
   nodes: z.array(archNode).min(1),
 });
 
+/* Captures d'écran. `alt` est requis : une capture sans alternative textuelle
+   est invisible pour un lecteur d'écran et fait chuter le score
+   d'accessibilité, ce qui est précisément ce qu'un tech lead vérifie. */
+const shot = z.object({
+  src: z.string().regex(/^\/img\//),
+  alt: z.string().min(15),
+  width: z.number().int().positive(),
+  height: z.number().int().positive(),
+});
+
+/* Liens publics vérifiables — site en ligne, fiche App Store, fiche Play
+   Store. La spec interdit les liens vers un dépôt de code, tous privés : un
+   404 coûte plus cher que l'absence de lien. Un produit publié n'est pas
+   concerné, c'est au contraire la preuve la plus forte du dossier. */
+const link = z.object({
+  label: z.string(),
+  url: z.string().url(),
+});
+
 export const projectSchema = z.object({
   lang: z.enum(['fr', 'en']),
   // Identifiant du projet, volontairement identique en FR et en EN : c'est lui
@@ -52,7 +71,9 @@ export const projectSchema = z.object({
   role: z.string(),
   team: z.string(),
   duration: z.string(),
-  cover: z.string().optional(),
+  cover: shot.optional(),
+  gallery: z.array(shot).min(1).optional(),
+  links: z.array(link).min(1).optional(),
   problem: z.string().min(120),
   result: z.string().min(80),
   // Le bloc qui porte la valeur du portfolio. Deux arbitrages minimum : en

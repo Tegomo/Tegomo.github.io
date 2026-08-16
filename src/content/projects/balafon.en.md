@@ -22,6 +22,43 @@ result: >-
   The mobile app is published on iOS and Android at version 1.3.3. Live
   broadcast, on-demand catalog, and subscriptions all run on the same back-end
   codebase.
+cover:
+  src: /img/balafon/balafon-web-radio.webp
+  alt: "Balafon+ web player streaming Radio Balafon Cameroon live"
+  width: 1200
+  height: 611
+gallery:
+  - src: /img/balafon/balafon-web-bibliotheque.webp
+    alt: "Site library: continue watching, shows, podcasts and replays"
+    width: 1100
+    height: 2705
+  - src: /img/balafon/balafon-web-grille.webp
+    alt: "Radio and TV schedule, filterable by day and time slot"
+    width: 1100
+    height: 1162
+  - src: /img/balafon/balafon-web-animateurs.webp
+    alt: "Presenters page, one card per talent"
+    width: 1100
+    height: 1995
+  - src: /img/balafon/balafon-app-radio.webp
+    alt: "Mobile app: listening to live radio"
+    width: 498
+    height: 1080
+  - src: /img/balafon/balafon-app-bibliotheque.webp
+    alt: "Mobile app: replays, podcasts and favourites"
+    width: 498
+    height: 1080
+  - src: /img/balafon/balafon-app-actus.webp
+    alt: "Mobile app: news feed with section filters"
+    width: 498
+    height: 1080
+links:
+  - label: "The live site"
+    url: https://balafon.media
+  - label: "App Store"
+    url: https://apps.apple.com/cm/app/balafon/id6762742157
+  - label: "Google Play"
+    url: https://play.google.com/store/apps/details?id=com.balafon.media
 decisions:
   - title: HLS over progressive streaming
     chosen: "HLS with adaptive bitrate"

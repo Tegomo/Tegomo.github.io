@@ -14,6 +14,7 @@ const { entry } = Astro.props;
   locale="en"
   title={`${entry.data.title} — Armand Tegomo`}
   description={entry.data.tagline}
+  preload={entry.data.cover?.src}
   path={`/en/projects/${entry.data.project}`}
 >
   <CaseStudy entry={entry} locale="en" />

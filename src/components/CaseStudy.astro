@@ -16,7 +16,29 @@ const { Content } = await render(entry);
   <header>
     <h1>{d.title}</h1>
     <p>{d.tagline}</p>
+    {d.links && (
+      <p class="links">
+        {d.links.map((l) => (
+          <a href={l.url} rel="noopener" target="_blank">{l.label}</a>
+        ))}
+      </p>
+    )}
   </header>
+
+  {d.cover && (
+    <p class="cover">
+      {/* Image LCP : chargée en priorité, dimensions déclarées pour qu'aucun
+          décalage de mise en page ne se produise. */}
+      <img
+        src={d.cover.src}
+        alt={d.cover.alt}
+        width={d.cover.width}
+        height={d.cover.height}
+        fetchpriority="high"
+        decoding="async"
+      />
+    </p>
+  )}
 
   <section aria-labelledby="ctx">
     <h2 id="ctx">{tr('project.context')}</h2>
@@ -38,6 +60,28 @@ const { Content } = await render(entry);
     <h2 id="built">{tr('project.built')}</h2>
     <Content />
     {d.architecture && <Architecture arch={d.architecture} />}
+
+    {d.gallery && (
+      <div class="shots">
+        {/* Les captures larges se lisent empilées, les captures de téléphone
+            côte à côte : mêler les deux rapports de forme dans une seule
+            grille produirait des bandes vides. */}
+        {d.gallery.filter((s) => s.width >= 800).map((s) => (
+          <figure class="shot-wide">
+            <img src={s.src} alt={s.alt} width={s.width} height={s.height} loading="lazy" decoding="async" />
+          </figure>
+        ))}
+        {d.gallery.some((s) => s.width < 800) && (
+          <div class="shots-phones">
+            {d.gallery.filter((s) => s.width < 800).map((s) => (
+              <figure>
+                <img src={s.src} alt={s.alt} width={s.width} height={s.height} loading="lazy" decoding="async" />
+              </figure>
+            ))}
+          </div>
+        )}
+      </div>
+    )}
   </section>
 
   <section aria-labelledby="dec">

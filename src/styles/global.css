@@ -291,27 +291,69 @@ article > header p { font-size: clamp(1.0625rem, 3vw, 1.3125rem); color: var(--m
 article > section + section { margin-block-start: clamp(2.75rem, 7vw, 4rem); }
 
 /* Fiche technique : étiquette monospace au-dessus, valeur en dessous. */
+/* Deux colonnes explicites, une paire par ligne. Surtout pas
+   `repeat(auto-fit, ...)` : dt et dd sont des cellules de grille
+   indépendantes, donc un nombre impair de paires laisse des cellules vides en
+   fin de grille, et le fond les révèle comme des trous. */
 article dl {
   display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(10rem, 1fr));
+  grid-template-columns: minmax(6rem, max-content) 1fr;
   gap: 1px;
   margin: 0;
   border: 1px solid var(--line);
   background: var(--line);
 }
-article dt, article dd { background: var(--panel); margin: 0; padding-inline: 1rem; }
+article dt, article dd { background: var(--panel); margin: 0; padding: 0.875rem 1rem; }
 article dt {
   font-family: var(--mono);
   font-size: var(--label);
   letter-spacing: 0.12em;
   text-transform: uppercase;
   color: var(--muted);
-  padding-block: 0.875rem 0;
 }
-article dd { font-size: var(--meta); padding-block: 0.375rem 0.875rem; }
+article dd { font-size: var(--meta); }
 
 article p { max-width: var(--prose); }
 article small { font-family: var(--mono); font-size: 0.75rem; color: var(--muted); }
+
+/* --- Captures d'écran et liens publics -----------------------------------
+   Les liens vers le produit en ligne sont la preuve la plus forte du
+   dossier : un recruteur peut vérifier en un clic. Ils sont donc placés
+   sous l'accroche, pas enterrés en bas de page. */
+
+.links { display: flex; flex-wrap: wrap; gap: 0.5rem 0.625rem; margin-block-start: 1.5rem; }
+.links a {
+  font-family: var(--mono);
+  font-size: 0.6875rem;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  border: 1px solid var(--signal);
+  color: var(--signal);
+  padding: 0.4375rem 0.75rem;
+  text-decoration: none;
+}
+.links a:hover { background: var(--signal-soft); }
+
+/* Marge basse indispensable : la couverture précède la première section, or
+   `section + section` ne pose d'écart qu'entre deux sections. Sans elle,
+   l'intitulé « Contexte » vient chevaucher le bas de l'image. */
+.cover { margin: 2.5rem 0 clamp(2.75rem, 7vw, 4rem); max-width: none; }
+.cover img, .shots img {
+  display: block;
+  width: 100%;
+  height: auto;
+  border: 1px solid var(--line);
+  background: var(--panel);
+}
+
+.shots { display: grid; gap: 0.75rem; margin-block-start: 2rem; }
+.shots figure { margin: 0; }
+
+/* Les captures de page entière sont très hautes. On en montre le haut plutôt
+   que de les écraser sur toute la longueur du document. */
+.shot-wide img { max-height: 420px; object-fit: cover; object-position: top; }
+
+.shots-phones { display: grid; grid-template-columns: repeat(auto-fit, minmax(9rem, 1fr)); gap: 0.75rem; }
 
 /* --- Schéma d'architecture ----------------------------------------------
    L'illustration d'un portfolio d'ingénieur, c'est l'architecture réelle :

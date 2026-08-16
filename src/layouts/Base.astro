@@ -9,8 +9,13 @@ interface Props {
   title: string;
   description: string;
   path: string;
+  // Image LCP de la page, s'il y en a une. Sans préchargement, le navigateur
+  // ne la découvre qu'après avoir analysé le corps du document — mesuré à
+  // 341 ms de retard sur la page Balafon, pour une image qui se télécharge
+  // en 14 ms.
+  preload?: string;
 }
-const { locale, title, description, path } = Astro.props;
+const { locale, title, description, path, preload } = Astro.props;
 
 const alt: Locale = locale === 'fr' ? 'en' : 'fr';
 const altHref = new URL(getAlternatePath(path, alt), Astro.site).href;
@@ -24,6 +29,7 @@ const selfHref = new URL(path, Astro.site).href;
     <title>{title}</title>
     <meta name="description" content={description} />
     <link rel="canonical" href={selfHref} />
+    {preload && <link rel="preload" as="image" href={preload} />}
     <link rel="alternate" hreflang={locale} href={selfHref} />
     <link rel="alternate" hreflang={alt} href={altHref} />
     <link rel="alternate" hreflang="x-default" href={new URL('/en/', Astro.site).href} />

@@ -22,6 +22,43 @@ result: >-
   L'application mobile est publiée sur iOS et Android en version 1.3.3. Le
   direct, le catalogue à la demande et les abonnements fonctionnent sur une
   même base de code back-end.
+cover:
+  src: /img/balafon/balafon-web-radio.webp
+  alt: "Lecteur web de Balafon+ diffusant Radio Balafon Cameroun en direct"
+  width: 1200
+  height: 611
+gallery:
+  - src: /img/balafon/balafon-web-bibliotheque.webp
+    alt: "Bibliotheque du site : reprise de lecture, programmes, podcasts et replays"
+    width: 1100
+    height: 2705
+  - src: /img/balafon/balafon-web-grille.webp
+    alt: "Grille des programmes radio et TV, filtrable par jour et par tranche horaire"
+    width: 1100
+    height: 1162
+  - src: /img/balafon/balafon-web-animateurs.webp
+    alt: "Page des animateurs du groupe, une fiche par talent"
+    width: 1100
+    height: 1995
+  - src: /img/balafon/balafon-app-radio.webp
+    alt: "Application mobile : ecoute de la radio en direct"
+    width: 498
+    height: 1080
+  - src: /img/balafon/balafon-app-bibliotheque.webp
+    alt: "Application mobile : replays, podcasts et favoris"
+    width: 498
+    height: 1080
+  - src: /img/balafon/balafon-app-actus.webp
+    alt: "Application mobile : fil d'actualites avec filtres par rubrique"
+    width: 498
+    height: 1080
+links:
+  - label: "Le site en ligne"
+    url: https://balafon.media
+  - label: "App Store"
+    url: https://apps.apple.com/cm/app/balafon/id6762742157
+  - label: "Google Play"
+    url: https://play.google.com/store/apps/details?id=com.balafon.media
 decisions:
   - title: HLS plutôt que diffusion progressive
     chosen: "HLS, débit adaptatif multi-qualités"
