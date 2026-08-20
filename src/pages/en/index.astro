@@ -10,8 +10,10 @@ import Contact from '../../components/Contact.astro';
 import { t } from '../../i18n/utils';
 import { years, email, linkedin, clients } from '../../data/profile';
 
-const projects = (await getCollection('projects', (e) => e.data.lang === 'en'))
-  .sort((a, b) => a.data.order - b.data.order);
+const projects = (await getCollection('projects', (e) => e.data.lang === 'en' && e.data.published !== false))
+  // Les projets mis en avant depuis le tableau de bord local passent devant,
+  // le reste garde l'ordre manuel existant.
+  .sort((a, b) => Number(b.data.featured) - Number(a.data.featured) || a.data.order - b.data.order);
 
 const tr = t('en');
 ---

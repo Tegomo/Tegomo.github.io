@@ -1,0 +1,37 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>Tableau de bord — portfolio (local)</title>
+<link rel="stylesheet" href="/dashboard.css" />
+</head>
+<body>
+  <header>
+    <h1>Tableau de bord</h1>
+    <p class="note">Outil local — ne tourne que sur cette machine, ne fait jamais partie du site déployé.</p>
+  </header>
+
+  <main>
+    <section>
+      <h2>Projets du portfolio</h2>
+      <p class="hint">Case à cocher = visible sur le site. « Favori » le fait passer devant les autres sur la grille.</p>
+      <div id="projects"></div>
+    </section>
+
+    <section>
+      <h2>Dépôts GitHub</h2>
+      <p class="hint">Inventaire de ton compte. « Créer un brouillon » scaffold deux fichiers marqués <code>À VALIDER</code> et non publiés — rien n'apparaît sur le site tant que tu n'as pas écrit le vrai contenu avec Claude.</p>
+      <div id="repos"></div>
+    </section>
+
+    <section>
+      <h2>Vérification</h2>
+      <button id="verify">Vérifier le site (npm run build)</button>
+      <pre id="verify-output" hidden></pre>
+    </section>
+  </main>
+
+  <script src="/dashboard.js"></script>
+</body>
+</html>

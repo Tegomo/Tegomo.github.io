@@ -2,6 +2,8 @@
 lang: en
 project: juresia
 order: 3
+published: true
+featured: false
 title: Juresia
 tagline: Conversational assistant over Cameroonian law — RAG on a real legal corpus, with systematic source citation.
 client: Personal product

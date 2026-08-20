@@ -74,6 +74,12 @@ export const projectSchema = z.object({
   // silencieusement — le build reste vert et la moitié des pages disparaît.
   project: z.string().regex(/^[a-z0-9-]+$/),
   order: z.number().int().positive(),
+  // Pilotés par le tableau de bord local (dashboard/), jamais édités à la
+  // main : masquer un brouillon sans supprimer son contenu, ou le mettre en
+  // avant sur la grille. Valeurs par défaut pour que les huit fichiers
+  // existants restent valides sans y toucher.
+  published: z.boolean().default(true),
+  featured: z.boolean().default(false),
   title: z.string(),
   tagline: z.string().max(160),
   client: z.string(),

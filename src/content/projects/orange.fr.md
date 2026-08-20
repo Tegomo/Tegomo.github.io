@@ -2,6 +2,8 @@
 lang: fr
 project: orange
 order: 4
+published: true
+featured: false
 title: Orange Ready Party
 tagline: Inscription, billet d'invitation à QR unique et check-in à l'entrée, livrés sur un hébergement cPanel sans aucune dépendance externe.
 client: Orange Cameroun — réalisation McCANN

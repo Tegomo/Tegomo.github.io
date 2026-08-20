@@ -2,8 +2,10 @@
 lang: en
 project: balafon
 order: 1
+published: true
+featured: false
 title: Balafon Media Hub
-tagline: Radio and TV streaming platform with transcoding, CDN, and a published mobile app.
+tagline: "Radio and TV streaming platform with transcoding, CDN, and a published mobile app."
 client: Media Balafon Group
 year: "2026"
 role: "End-to-end design and development"

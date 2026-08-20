@@ -4,7 +4,7 @@ import Base from '../../../layouts/Base.astro';
 import CaseStudy from '../../../components/CaseStudy.astro';
 
 export async function getStaticPaths() {
-  const entries = await getCollection('projects', (e) => e.data.lang === 'en');
+    const entries = await getCollection('projects', (e) => e.data.lang === 'en' && e.data.published !== false);
   return entries.map((entry) => ({ params: { slug: entry.data.project }, props: { entry } }));
 }
 

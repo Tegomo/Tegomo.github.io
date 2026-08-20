@@ -2,6 +2,8 @@
 lang: en
 project: orange
 order: 4
+published: true
+featured: false
 title: Orange Ready Party
 tagline: Registration, unique-QR invitation tickets, and door check-in, delivered on cPanel hosting with zero external dependencies.
 client: Orange Cameroon — delivered by McCANN

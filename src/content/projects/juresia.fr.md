@@ -2,6 +2,8 @@
 lang: fr
 project: juresia
 order: 3
+published: true
+featured: false
 title: Juresia
 tagline: Assistant conversationnel sur le droit camerounais — RAG sur corpus juridique réel, avec citation systématique des sources.
 client: Produit personnel
