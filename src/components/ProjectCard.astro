@@ -1,16 +1,44 @@
 ---
-import { localizedPath, type Locale } from '../i18n/utils';
+import { localizedPath, t, type Locale } from '../i18n/utils';
 import type { CollectionEntry } from 'astro:content';
 
 interface Props { locale: Locale; entry: CollectionEntry<'projects'> }
 const { locale, entry } = Astro.props;
 const d = entry.data;
 const href = localizedPath(locale, 'projects', d.project);
+const tr = t(locale);
 ---
-<article class="card">
-  {/* Le lien enveloppe le titre, pas la carte entière : une carte cliquable
-      casse la sélection de texte et la navigation clavier. */}
-  <h3><a href={href}>{d.title}</a></h3>
-  <p class="tagline">{d.tagline}</p>
-  <p class="meta">{d.client} · {d.year}</p>
-</article>
+<a class="pcard" href={href}>
+  <span class="pcard-media">
+    {d.cover ? (
+      <img
+        src={d.cover.src}
+        alt={d.cover.alt}
+        width={d.cover.width}
+        height={d.cover.height}
+        loading="lazy"
+        decoding="async"
+      />
+    ) : (
+      /* Pas de photo de banque d'images en remplacement : sur un portfolio
+         d'ingénieur, une image générique se voit en une seconde et se lit
+         comme un aveu qu'il n'y avait rien de réel à montrer. Tant que la
+         capture n'existe pas, la carte le dit plutôt que de le maquiller. */
+      <span class="pcard-placeholder" aria-hidden="true">
+        <span class="ph-slug">{d.project}</span>
+        <span class="ph-label">{tr('project.coverPending')}</span>
+      </span>
+    )}
+  </span>
+  <span class="pcard-body">
+    <span class="pcard-title">{d.title}</span>
+    <span class="pcard-tagline">{d.tagline}</span>
+    <span class="pcard-meta">{d.client} · {d.year}</span>
+    <span class="pcard-cta">
+      {tr('project.viewCase')}
+      <svg viewBox="0 0 16 16" width="12" height="12" aria-hidden="true">
+        <path d="M3 8h9M8 3l5 5-5 5" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" />
+      </svg>
+    </span>
+  </span>
+</a>

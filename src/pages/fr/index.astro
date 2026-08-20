@@ -26,7 +26,9 @@ const tr = t('fr');
 
   <section id="projects" aria-labelledby="projects-title">
     <h2 id="projects-title">{tr('projects.title')}</h2>
-    {projects.map((entry) => <ProjectCard locale="fr" entry={entry} />)}
+    <div class="projects-grid">
+      {projects.map((entry) => <ProjectCard locale="fr" entry={entry} />)}
+    </div>
   </section>
 
   <StackList locale="fr" />
