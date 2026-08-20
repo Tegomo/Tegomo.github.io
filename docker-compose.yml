@@ -1,0 +1,27 @@
+# Auto-hébergement du portfolio -- alternative locale/VPS à GitHub Pages, qui
+# reste le déploiement en ligne réel (.github/workflows/deploy.yml). Rien ici
+# ne modifie ce déploiement.
+#
+# Utilisation :
+#   docker compose up --build -d
+#   -> http://localhost:8080
+#
+# Pour servir un vrai domaine derrière ce conteneur, mettre à jour `site:`
+# dans astro.config.mjs (actuellement https://tegomo.github.io) avant de
+# reconstruire l'image -- ce champ détermine les URLs canoniques et les
+# hreflang générés dans chaque page.
+
+services:
+  web:
+    build:
+      context: .
+      dockerfile: Dockerfile
+    ports:
+      - "8080:80"
+    restart: unless-stopped
+    healthcheck:
+      test: ["CMD", "wget", "-qO-", "http://127.0.0.1/en/"]
+      interval: 30s
+      timeout: 3s
+      retries: 3
+      start_period: 5s

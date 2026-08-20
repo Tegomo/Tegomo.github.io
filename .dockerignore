@@ -1,0 +1,12 @@
+# Le tableau de bord est un outil local avec accès en écriture au dépôt et à
+# `gh` -- il n'a rien à faire dans une image destinée à être exposée.
+dashboard/
+
+node_modules
+dist
+.astro
+.git
+.github
+.vscode
+*.log
+.DS_Store
