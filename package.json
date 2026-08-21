@@ -11,7 +11,8 @@
     "check:links": "node scripts/check-links.mjs",
     "preview": "astro preview",
     "test": "vitest run",
-    "dashboard": "node dashboard/server.mjs"
+    "dashboard": "node dashboard/server.mjs",
+    "cv": "node scripts/cv/render.mjs"
   },
   "dependencies": {
     "@astrojs/sitemap": "^3.7.3",

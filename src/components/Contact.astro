@@ -11,11 +11,10 @@ const tr = t(locale);
     <li><a href={`mailto:${email}`}>{email}</a></li>
     <li><a href={linkedin} rel="me noopener">LinkedIn</a></li>
     <li><a href="https://github.com/Tegomo" rel="me noopener">GitHub</a></li>
-    <!--
-      Le lien vers le CV PDF est volontairement absent : `public/` ne contient
-      aucun fichier de CV, et un lien vers `/cv/armand-tegomo-<locale>.pdf`
-      ferait échouer check-links, donc le build. À rétablir en même temps que
-      le dépôt du PDF — la clé de traduction `contact.cv` existe déjà.
-    -->
+    <!-- Le PDF est généré par `npm run cv` (scripts/cv/), aux normes
+         canadiennes : aucune photo, aucune date de naissance, aucune
+         situation familiale. check-links vérifie que le fichier existe
+         réellement à chaque build. -->
+    <li><a href={`/cv/armand-tegomo-${locale}.pdf`} download>{tr('contact.cv')}</a></li>
   </ul>
 </section>
