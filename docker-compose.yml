@@ -4,12 +4,23 @@
 #
 # Utilisation :
 #   docker compose up --build -d
-#   -> http://localhost:8080
+#   -> http://localhost:8080            (site)
+#   -> http://localhost:4400            (tableau de bord, voir plus bas)
 #
-# Pour servir un vrai domaine derrière ce conteneur, mettre à jour `site:`
-# dans astro.config.mjs (actuellement https://tegomo.github.io) avant de
-# reconstruire l'image -- ce champ détermine les URLs canoniques et les
+# Pour servir un vrai domaine derrière le conteneur `web`, mettre à jour
+# `site:` dans astro.config.mjs (actuellement https://tegomo.github.io) avant
+# de reconstruire l'image -- ce champ détermine les URLs canoniques et les
 # hreflang générés dans chaque page.
+#
+# Le conteneur `dashboard` expose l'éditeur de contenu au-delà de cette
+# machine. Il exige DASHBOARD_USER / DASHBOARD_PASSWORD dans un fichier .env
+# (voir .env.example) -- sans eux, le serveur refuse de démarrer plutôt que
+# de s'exposer sans protection. Ce mot de passe ne suffit à lui seul QUE
+# derrière une vraie terminaison TLS : ce conteneur ne sert que du HTTP en
+# clair, un Basic Auth transmis sans chiffrement se lit en clair sur le
+# réseau. Pour un déploiement réel, mettre un reverse proxy devant
+# (Caddy fait du HTTPS automatique en une ligne de configuration), ou passer
+# par un tunnel du type Cloudflare Tunnel qui gère le TLS en amont.
 
 services:
   web:
@@ -25,3 +36,31 @@ services:
       timeout: 3s
       retries: 3
       start_period: 5s
+
+  dashboard:
+    build:
+      context: .
+      dockerfile: dashboard.Dockerfile
+    ports:
+      - "4400:4400"
+    env_file:
+      - .env
+    environment:
+      - HOST=0.0.0.0
+      - GH_TOKEN=${GH_TOKEN}
+    volumes:
+      # Le dépôt entier, en écriture -- le tableau de bord modifie les vrais
+      # fichiers de contenu, pas une copie. Volume anonyme sur node_modules
+      # pour que celui installé dans l'image (npm ci au build) ne soit pas
+      # écrasé par celui du hôte, souvent absent ou compilé pour une autre
+      # plateforme.
+      - .:/app
+      - /app/node_modules
+      # Réutilise l'authentification `gh` déjà en place sur cette machine, en
+      # lecture seule. Ne fonctionne que si ce compose tourne sur la machine
+      # où `gh auth login` a été fait. Sur un VPS distant, il faudra une
+      # authentification `gh` propre à ce serveur -- copier un jeton
+      # personnel dessus est un choix à peser : ce jeton porte les scopes
+      # 'repo' et 'workflow', donc un accès large à tes dépôts privés.
+      - ${HOME}/.config/gh:/root/.config/gh:ro
+    restart: unless-stopped

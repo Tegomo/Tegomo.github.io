@@ -1,21 +1,65 @@
-// Tableau de bord local -- ne tourne jamais en production, ne fait jamais
-// partie du build Astro, n'est jamais déployé. Lié à 127.0.0.1 uniquement :
-// aucune authentification n'est nécessaire pour un outil que seule cette
-// machine peut joindre.
+// Tableau de bord -- ne fait jamais partie du build Astro déployé sur
+// tegomo.github.io, mais peut désormais tourner ailleurs qu'en local (voir
+// docker-compose.yml, service `dashboard`).
 //
-// Lancement : npm run dashboard  ->  http://127.0.0.1:4400
+// Cet outil a un accès en écriture au contenu du site et exécute des
+// commandes shell (`gh`, `npm run build`) : l'exposer hors de 127.0.0.1 sans
+// authentification serait dangereux. Règle appliquée ci-dessous : si HOST
+// n'est pas une adresse locale, DASHBOARD_USER et DASHBOARD_PASSWORD
+// deviennent obligatoires -- le serveur refuse de démarrer plutôt que
+// d'exposer un outil non protégé en silence.
+//
+// Lancement local (comportement historique, inchangé) : npm run dashboard
+// Lancement exposé : HOST=0.0.0.0 DASHBOARD_USER=... DASHBOARD_PASSWORD=... node dashboard/server.mjs
 
 import { createServer } from 'node:http';
 import { readFile } from 'node:fs/promises';
 import { join, extname } from 'node:path';
 import { execFile } from 'node:child_process';
 import { promisify } from 'node:util';
+import { createHash, timingSafeEqual } from 'node:crypto';
 import { listProjects, patchProject, scaffoldDraft, PROJECTS_DIR } from './lib/content.mjs';
 
 const run = promisify(execFile);
-const PORT = 4400;
+const PORT = Number(process.env.PORT) || 4400;
+const HOST = process.env.HOST || '127.0.0.1';
+const AUTH_USER = process.env.DASHBOARD_USER;
+const AUTH_PASS = process.env.DASHBOARD_PASSWORD;
 const PUBLIC_DIR = join(import.meta.dirname, 'public');
 const REPO_ROOT = join(import.meta.dirname, '..');
+
+const isLocalHost = HOST === '127.0.0.1' || HOST === 'localhost' || HOST === '::1';
+if (!isLocalHost && (!AUTH_USER || !AUTH_PASS)) {
+  console.error(
+    'Refus de démarrer : HOST=' + HOST + ' expose ce serveur au-delà de cette machine, ' +
+    'mais DASHBOARD_USER / DASHBOARD_PASSWORD ne sont pas définis. ' +
+    'Voir dashboard/README.md.'
+  );
+  process.exit(1);
+}
+
+/** Compare deux chaînes en temps constant, quelle que soit leur longueur --
+ *  hacher d'abord évite l'exception de timingSafeEqual sur des tampons de
+ *  tailles différentes, qui fuiterait elle-même une information de timing. */
+function safeEqual(a, b) {
+  const ha = createHash('sha256').update(String(a)).digest();
+  const hb = createHash('sha256').update(String(b)).digest();
+  return timingSafeEqual(ha, hb);
+}
+
+function checkAuth(req) {
+  if (!AUTH_USER) return true; // aucune credential configurée : mode local historique
+  const header = req.headers.authorization || '';
+  const [scheme, encoded] = header.split(' ');
+  if (scheme !== 'Basic' || !encoded) return false;
+  let decoded;
+  try { decoded = Buffer.from(encoded, 'base64').toString('utf8'); } catch { return false; }
+  const sep = decoded.indexOf(':');
+  if (sep === -1) return false;
+  const user = decoded.slice(0, sep);
+  const pass = decoded.slice(sep + 1);
+  return safeEqual(user, AUTH_USER) && safeEqual(pass, AUTH_PASS);
+}
 
 const MIME = { '.html': 'text/html; charset=utf-8', '.css': 'text/css', '.js': 'text/javascript' };
 
@@ -60,6 +104,14 @@ async function githubRepos() {
 }
 
 const server = createServer(async (req, res) => {
+  if (!checkAuth(req)) {
+    res.writeHead(401, {
+      'WWW-Authenticate': 'Basic realm="Tableau de bord", charset="UTF-8"',
+      'Content-Type': 'text/plain; charset=utf-8',
+    });
+    return res.end('Authentification requise.');
+  }
+
   const url = new URL(req.url, `http://${req.headers.host}`);
   const { pathname } = url;
 
@@ -114,7 +166,8 @@ const server = createServer(async (req, res) => {
   }
 });
 
-server.listen(PORT, '127.0.0.1', () => {
-  console.log(`Tableau de bord — http://127.0.0.1:${PORT}`);
+server.listen(PORT, HOST, () => {
+  console.log(`Tableau de bord — http://${HOST}:${PORT}`);
   console.log(`Contenu : ${PROJECTS_DIR}`);
+  console.log(AUTH_USER ? 'Authentification : activée (Basic Auth)' : 'Authentification : aucune (accès local uniquement)');
 });

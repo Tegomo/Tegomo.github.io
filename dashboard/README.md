@@ -1,17 +1,45 @@
-# Tableau de bord (local uniquement)
+# Tableau de bord
 
 Outil interne pour éditer les projets du portfolio sans toucher le YAML à la
-main. Ne tourne que sur cette machine, ne fait jamais partie du build Astro,
-n'est jamais déployé sur `tegomo.github.io`.
+main. Ne fait jamais partie du build Astro déployé sur `tegomo.github.io` --
+le site public reste statique et sans backend, quoi qu'il arrive côté
+tableau de bord.
 
-## Lancer
+## Lancer en local (comportement d'origine)
 
 ```bash
 npm run dashboard
 ```
 
-Puis ouvrir http://127.0.0.1:4400 — le serveur est lié à `127.0.0.1`
-uniquement, aucune authentification n'est nécessaire.
+Puis ouvrir http://127.0.0.1:4400 — lié à `127.0.0.1` uniquement, aucune
+authentification requise : seule cette machine peut le joindre.
+
+## Lancer exposé (accessible au-delà de cette machine)
+
+```bash
+cp .env.example .env
+# éditer .env : DASHBOARD_USER, DASHBOARD_PASSWORD, éventuellement GH_TOKEN
+docker compose up --build -d dashboard
+```
+
+Ouvre http://localhost:4400 (ou l'IP/le domaine de la machine qui l'exécute),
+protégé par Basic Auth. Sans `DASHBOARD_USER`/`DASHBOARD_PASSWORD` définis,
+le serveur **refuse de démarrer** dès que `HOST` n'est plus une adresse
+locale -- pas de mode dégradé silencieux qui l'exposerait sans protection.
+
+**Ce mot de passe ne suffit qu'derrière une vraie terminaison TLS.** Ce
+conteneur ne sert que du HTTP en clair ; un Basic Auth transmis sans
+chiffrement se lit en clair sur le réseau. Pour un déploiement réel, mettre
+un reverse proxy devant (Caddy fait du HTTPS automatique en une ligne de
+configuration), ou passer par un tunnel type Cloudflare Tunnel.
+
+**Inventaire GitHub dans le conteneur :** nécessite `GH_TOKEN` dans `.env`
+(`gh auth token` pour le récupérer depuis une session déjà authentifiée). Le
+montage de `~/.config/gh` ne suffit pas si `gh` stocke son jeton dans le
+trousseau système -- le cas par défaut sur macOS -- puisqu'un conteneur ne
+peut pas lire le trousseau de la machine hôte. Confirmé en testant : la
+requête échouait avec `401 Requires authentication` tant que `GH_TOKEN`
+n'était pas fourni explicitement.
 
 ## Ce qu'il fait
 
