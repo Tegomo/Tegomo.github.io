@@ -151,7 +151,10 @@ for (const lang of ['fr', 'en']) {
   // dist/ et devient une page servie par le site -- le build passait de 13 à
   // 15 pages, avec deux gabarits de CV publiés par accident.
   const tmp = join(tmpdir(), `cv-${lang}-${process.pid}.html`);
-  const pdf = join(OUT_DIR, `armand-tegomo-${lang}.pdf`);
+  // Doit rester synchronisé avec CV_FILES dans src/components/Contact.astro ;
+  // check-links casse le build si les deux divergent.
+  const names = { fr: 'armand-tegomo-voukeng-fr.pdf', en: 'armand-tegomo-en.pdf' };
+  const pdf = join(OUT_DIR, names[lang]);
   await writeFile(tmp, html(lang), 'utf8');
   try {
     await run(CHROME, [
