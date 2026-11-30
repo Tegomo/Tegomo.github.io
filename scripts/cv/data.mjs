@@ -1,7 +1,7 @@
 // Données du CV. Sources : validées avec Armand au fil de la session --
 // email/LinkedIn confirmés, sept ans confirmés par le CV (premier poste
 // septembre 2019), formation IAI Cameroun confirmée, anglais intermédiaire,
-// TCF Canada obtenu, Entrée express soumise le 14 janvier 2026.
+// TCF Canada obtenu, profil Entrée express actif depuis le 14 janvier 2026.
 //
 // Conventions canadiennes appliquées, et c'est le cœur du sujet : aucune
 // photo, aucune date de naissance, aucune situation familiale, aucune
@@ -26,8 +26,8 @@ export const summary = {
 };
 
 export const immigration = {
-  fr: 'Demande Entrée express soumise le 14 janvier 2026. Aucune démarche employeur requise : ni EIMT, ni parrainage, ni frais de dossier.',
-  en: 'Express Entry application submitted 14 January 2026. No employer action required: no LMIA, no sponsorship, no filing fees.',
+  fr: "Profil Entrée express actif depuis le 14 janvier 2026 (volet francophone). Admissible au Programme pilote d'immigration dans les communautés francophones (PPICF) : avec un employeur désigné, sa part se limite à l'offre d'emploi et à la demande de recommandation.",
+  en: 'Express Entry profile active since 14 January 2026 (French-language stream). Eligible for the Francophone Community Immigration Pilot (FCIP): with a designated employer, their part is limited to the job offer and the recommendation request.',
 };
 
 export const experience = [
