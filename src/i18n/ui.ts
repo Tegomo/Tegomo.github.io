@@ -5,7 +5,7 @@ const en = {
   'hero.role': 'Full-Stack Developer',
   'hero.promise':
     'I build web products end to end — and put AI in them when it actually solves a problem.',
-  'hero.status': 'Canadian permanent residence in progress — no employer sponsorship required.',
+  'hero.status': 'Active Express Entry profile (French-language stream) · Eligible for the Francophone Community Immigration Pilot.',
   'proof.label': 'Shipped for',
   'projects.title': 'Selected work',
   'project.context': 'Context',
@@ -51,7 +51,7 @@ const fr: Record<UIKey, string> = {
   'hero.role': 'Full-Stack Developer',
   'hero.promise':
     "Je construis des produits web de bout en bout — et j'y mets de l'IA quand elle résout vraiment un problème.",
-  'hero.status': "Résidence permanente canadienne en cours — aucune démarche employeur requise.",
+  'hero.status': "Profil Entrée express actif (volet francophone) · Admissible au Programme pilote d'immigration dans les communautés francophones.",
   'proof.label': 'Livré pour',
   'projects.title': 'Projets choisis',
   'project.context': 'Contexte',
